@@ -124,7 +124,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
       const u = gateUsername.trim();
       const p = gatePassword.trim();
 
-      if (u !== 'spiderman') {
+      if (u !== 'admin') {
         throw new Error('ACCESS DENIED: Invalid Overseer credentials.');
       }
 
@@ -132,7 +132,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
         throw new Error('ACCESS DENIED: Invalid Overseer credentials.');
       }
 
-      const adminUser = await api.login('spiderman', p, 'spiderman', 'spiderman');
+      const adminUser = await api.login('admin', p, 'admin', 'admin');
       sounds.playSuccess();
       if (onAdminAuthenticated) {
         onAdminAuthenticated(adminUser);
@@ -156,7 +156,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
         setStatusMsg('GLOBAL ARENA UNLOCKED: All 10 challenges are now unlocked and competition timer is running.');
       } else {
         await api.lockAllChallenges();
-        sounds.playWebShoot();
+        sounds.playClick();
         setStatusMsg('GLOBAL ARENA LOCKED: All 10 challenges have been frozen. Competition timer frozen at current moment.');
       }
       await loadData();
@@ -198,7 +198,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
     setRemovePlayerModal({ open: false, player: null });
 
     try {
-      sounds.playWebShoot();
+      sounds.playClick();
       await api.deleteStudent(id);
       sounds.playSuccess();
       setStatusMsg(`PLAYER REMOVED: "${name}" has been removed by Admin. Their panel is terminated and redirected to login.`);
@@ -218,7 +218,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
     setResetAllModal(false);
 
     try {
-      sounds.playWebShoot();
+      sounds.playClick();
       await api.resetAllStudents();
       sounds.playSuccess();
       setStatusMsg('RESET COMPLETE: All registered players have been removed from the arena and their active panels returned to login.');
@@ -242,7 +242,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
       return;
     }
 
-    sounds.playWebShoot();
+    sounds.playClick();
 
     const escapeCsv = (val: any): string => {
       if (val === null || val === undefined) return '""';
@@ -333,7 +333,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
           </div>
 
           <p className="text-xs font-mono text-slate-300 mb-6 leading-relaxed">
-            The Competition Control Dashboard provides challenge unlock authority, player management, and live telemetry. Access requires strict case-sensitive Spider-Man Overseer credentials.
+            The Competition Control Dashboard provides challenge unlock authority, player management, and live telemetry. Access requires strict case-sensitive Coder Overseer credentials.
           </p>
 
           {gateError && (
@@ -353,7 +353,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
                 required
                 value={gateUsername}
                 onChange={(e) => setGateUsername(e.target.value)}
-                placeholder="spiderman"
+                placeholder="admin"
                 className="w-full px-4 py-2.5 rounded-xl bg-[#080B18]/90 border border-purple-500/40 focus:border-purple-400 text-xs text-white placeholder-slate-500 outline-none font-mono"
               />
             </div>
@@ -604,7 +604,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
           {/* Quick Nav Shortcuts */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <button
-              onClick={() => { sounds.playWebShoot(); setActiveSection('problems'); }}
+              onClick={() => { sounds.playClick(); setActiveSection('problems'); }}
               className="p-5 rounded-2xl bg-[#101528] hover:bg-[#151D3B] border border-slate-800 hover:border-indigo-500/50 text-left transition-all group shadow-sm flex items-center justify-between"
             >
               <div className="flex items-center gap-3.5">
@@ -619,7 +619,7 @@ export const AdminView: React.FC<AdminViewProps> = ({
             </button>
 
             <button
-              onClick={() => { sounds.playWebShoot(); setActiveSection('participants'); }}
+              onClick={() => { sounds.playClick(); setActiveSection('participants'); }}
               className="p-5 rounded-2xl bg-[#101528] hover:bg-[#151D3B] border border-slate-800 hover:border-[#087CFF]/50 text-left transition-all group shadow-sm flex items-center justify-between"
             >
               <div className="flex items-center gap-3.5">

@@ -30,7 +30,7 @@ class ErrorBoundary extends Component<ErrorBoundaryProps, ErrorBoundaryState> {
     if (this.state.hasError) {
       return (
         <div style={{ padding: '40px', color: '#F52245', fontFamily: 'monospace', background: '#080B18', minHeight: '100vh' }}>
-          <h1 style={{ fontSize: '24px', marginBottom: '16px' }}>SPIDER-CODE SYSTEM HALT</h1>
+          <h1 style={{ fontSize: '24px', marginBottom: '16px' }}>PYRANK SYSTEM HALT</h1>
           <p style={{ color: '#fff', marginBottom: '8px' }}>A runtime error occurred during rendering:</p>
           <pre style={{ background: '#10182B', padding: '16px', borderRadius: '8px', border: '1px solid #F52245', color: '#00F0FF' }}>
             {this.state.error?.toString()}
@@ -57,7 +57,7 @@ window.addEventListener('error', (event) => {
   if (root && (!root.innerHTML || root.innerHTML.trim() === '')) {
     root.innerHTML = `
       <div style="padding:40px; color:#F52245; font-family:monospace; background:#080B18; min-height:100vh;">
-        <h1 style="font-size:24px; margin-bottom:16px;">SPIDER-CODE SYSTEM ALERT</h1>
+        <h1 style="font-size:24px; margin-bottom:16px;">PYRANK SYSTEM ALERT</h1>
         <p style="color:#fff; margin-bottom:12px;">Script error encountered: ${event.message || 'Unknown exception'}</p>
         <button onclick="localStorage.clear(); window.location.reload();" style="padding:10px 20px; background:#F52245; color:#fff; border:none; border-radius:8px; cursor:pointer;">
           Clear Cache & Launch Arena

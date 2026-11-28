@@ -1,4 +1,4 @@
-// Web Audio API Synthesizer for Spider-Man Sci-Fi Futuristic Sound Effects
+// Web Audio API Synthesizer for PyRank Sci-Fi Futuristic Sound Effects
 
 class SoundManager {
   private ctx: AudioContext | null = null;
@@ -21,8 +21,8 @@ class SoundManager {
     return this.isMuted;
   }
 
-  // Spider-Man Web Shoot "THWIP" sound effect
-  public playWebShoot() {
+  // Click / UI action sound effect
+  public playClick() {
     if (this.isMuted) return;
     try {
       this.initContext();

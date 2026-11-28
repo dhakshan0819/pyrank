@@ -63,8 +63,8 @@ export const VictoryView: React.FC<VictoryViewProps> = ({
       {/* Background Cinematic Spider Emblem */}
       <div className="absolute inset-0 flex items-center justify-center opacity-15 pointer-events-none">
         <img 
-          src="/spider_emblem.jpg" 
-          alt="Cinematic Spider" 
+          src="/pyrank_banner.jpg" 
+          alt="PyRank Banner" 
           className="w-[800px] h-[800px] object-cover rounded-full blur-2xl"
         />
       </div>
@@ -75,8 +75,8 @@ export const VictoryView: React.FC<VictoryViewProps> = ({
         <div className="inline-block relative group animate-bounce">
           <div className="w-28 h-28 sm:w-36 sm:h-36 rounded-3xl p-2 bg-gradient-to-br from-[#F52245] via-amber-400 to-[#087CFF] shadow-[0_0_60px_rgba(245,34,69,0.8)] border-2 border-white mx-auto">
             <img 
-              src="/spider_emblem.jpg" 
-              alt="Spider Emblem" 
+              src="/pyrank_banner.jpg" 
+              alt="PyRank Emblem" 
               className="w-full h-full object-cover rounded-2xl"
             />
           </div>
@@ -144,7 +144,7 @@ export const VictoryView: React.FC<VictoryViewProps> = ({
         {/* Action Button: Return to Mission Control */}
         <div className="flex items-center justify-center gap-4 pt-4">
           <button
-            onClick={() => { sounds.playWebShoot(); onReturnToDashboard(); }}
+            onClick={() => { sounds.playClick(); onReturnToDashboard(); }}
             className="px-8 py-4 rounded-2xl font-heading font-bold text-sm tracking-wider uppercase text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-[#087CFF] hover:brightness-110 active:scale-95 transition-all shadow-[0_0_25px_rgba(139,53,255,0.4)] flex items-center gap-2"
           >
             <RotateCcw className="w-4 h-4" />

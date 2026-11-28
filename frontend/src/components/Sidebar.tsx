@@ -13,7 +13,7 @@ import {
   Compass
 } from 'lucide-react';
 import { User } from '../types';
-import { SPIDER_AVATARS } from '../utils/mockData';
+import { PLAYER_AVATARS } from '../utils/mockData';
 import { sounds } from '../utils/soundEffects';
 
 interface SidebarProps {
@@ -31,14 +31,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
   onLogout,
   certificatesOpen = false
 }) => {
-  const avatarInfo = (user && user.avatar && SPIDER_AVATARS[user.avatar]) || SPIDER_AVATARS.classic;
+  const avatarInfo = (user && user.avatar && PLAYER_AVATARS[user.avatar]) || PLAYER_AVATARS.classic;
   const completedCount = user?.completed_challenges?.length || 0;
   const levelNumber = Math.max(1, completedCount + 2);
   const xpPercent = Math.min(100, Math.round(((user?.points || 0) / 1800) * 100));
 
   const isViewingAdmin = activeTab === 'admin' || user?.role === 'admin';
 
-  // Remove Dashboard, Web Matrix, and Coding Arena when in admin panel
+  // Remove Dashboard, Code Matrix, and Coding Arena when in admin panel
   const navItems = isViewingAdmin
     ? [
       { id: 'leaderboard', label: 'Rankings', icon: Trophy },
@@ -46,7 +46,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
     ]
     : [
       { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-      { id: 'progression', label: 'Web Matrix', icon: Compass },
+      { id: 'progression', label: 'Code Matrix', icon: Compass },
       { id: 'leaderboard', label: 'Rankings', icon: Trophy },
       ...(certificatesOpen ? [{ id: 'certificates', label: 'Certificates', icon: Award }] : []),
       { id: 'profile', label: 'Profile', icon: UserIcon }
@@ -58,7 +58,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {/* Top Brand Logo */}
       <div>
         <div
-          onClick={() => { sounds.playWebShoot(); setActiveTab('dashboard'); }}
+          onClick={() => { sounds.playClick(); setActiveTab('dashboard'); }}
           className="p-4 sm:p-5 flex items-center gap-3 cursor-pointer group border-b border-slate-800/80 hover:bg-slate-900/40 transition-colors"
         >
           <div className="relative w-11 h-11 rounded-2xl p-1 bg-gradient-to-br from-[#087CFF] via-[#00F0FF] to-[#8B35FF] shadow-[0_0_20px_rgba(8,124,255,0.4)] group-hover:scale-105 group-hover:shadow-[0_0_25px_rgba(0,240,255,0.6)] transition-all flex items-center justify-center shrink-0">
@@ -72,7 +72,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </span>
             <span className="text-[10px] font-mono text-slate-400 tracking-wider uppercase flex items-center gap-1.5 mt-0.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-              SPIDER-CODE
+              PYRANK
             </span>
           </div>
         </div>
@@ -86,7 +86,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 key={item.id}
                 onClick={() => {
-                  sounds.playWebShoot();
+                  sounds.playClick();
                   setActiveTab(item.id);
                 }}
                 className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl font-mono text-xs font-semibold tracking-wider transition-all duration-200 ${isActive

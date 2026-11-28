@@ -3,7 +3,7 @@ import { Sidebar } from './components/Sidebar';
 import { TopHeader } from './components/TopHeader';
 import { AdminSidebar, AdminSection } from './components/AdminSidebar';
 import { AdminHeader } from './components/AdminHeader';
-import { SpiderWebCanvas } from './components/SpiderWebCanvas';
+
 import { LoginView } from './views/LoginView';
 import { DashboardView } from './views/DashboardView';
 import { ArenaView } from './views/ArenaView';
@@ -147,8 +147,8 @@ export function App() {
   };
 
   const handleLogout = () => {
-    sounds.playWebShoot();
-    localStorage.removeItem('spider_code_user');
+    sounds.playClick();
+    localStorage.removeItem('pyrank_user');
     setUser(null);
     setActiveTab('dashboard');
     setSelectedChallengeId(null);
@@ -196,7 +196,7 @@ export function App() {
   };
 
   const handleNextChallenge = (nextId: number) => {
-    sounds.playWebShoot();
+    sounds.playClick();
     setSelectedChallengeId(nextId);
     setActiveTab('arena');
   };
@@ -208,7 +208,7 @@ export function App() {
     <div className="min-h-screen bg-[#080B18] text-[#F5F7FF] flex font-sans selection:bg-[#F52245] selection:text-white relative overflow-x-hidden">
 
       {/* Background Interactive Spider-Web Network */}
-      <SpiderWebCanvas interactive={true} density={35} opacity={0.2} />
+      
 
       {/* Cyber Grid Pattern Overlay */}
       <div className="fixed inset-0 cyber-grid pointer-events-none opacity-30 z-0"></div>
@@ -247,7 +247,7 @@ export function App() {
               soundMuted={soundMuted}
               setSoundMuted={setSoundMuted}
               onTogglePreviewPlayer={() => {
-                sounds.playWebShoot();
+                sounds.playClick();
                 setPreviewPlayerMode(true);
               }}
             />
@@ -289,7 +289,7 @@ export function App() {
               <button
                 type="button"
                 onClick={() => {
-                  sounds.playWebShoot();
+                  sounds.playClick();
                   setPreviewPlayerMode(false);
                 }}
                 className="px-4 py-1.5 rounded-xl bg-gradient-to-r from-purple-600 to-[#087CFF] hover:brightness-110 text-white font-bold text-xs font-heading uppercase tracking-wider transition-all"

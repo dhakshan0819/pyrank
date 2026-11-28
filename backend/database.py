@@ -5,7 +5,7 @@ import time
 from datetime import datetime
 from challenges_data import CHALLENGES
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "spider_arena.db")
+DB_PATH = os.path.join(os.path.dirname(__file__), "pyrank_arena.db")
 
 def get_connection():
     conn = sqlite3.connect(DB_PATH, timeout=25.0, check_same_thread=False)
@@ -31,7 +31,7 @@ def init_db():
         reg_number TEXT NOT NULL,
         department TEXT DEFAULT '',
         password TEXT NOT NULL,
-        avatar TEXT DEFAULT 'spiderman-classic',
+        avatar TEXT DEFAULT 'default',
         points INTEGER DEFAULT 0,
         completed_challenges TEXT DEFAULT '[]',
         time_spent_seconds INTEGER DEFAULT 0,
@@ -144,9 +144,9 @@ def init_db():
     seed_users = [
         {
             "name": "Miles Morales",
-            "email": "miles.morales@spiderverse.edu",
+            "email": "miles.morales@pyrank.edu",
             "reg_number": "RA2111003010255",
-            "password": "spiderpass",
+            "password": "pyrank2026",
             "avatar": "miles",
             "points": 1800,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]),
@@ -155,9 +155,9 @@ def init_db():
         },
         {
             "name": "Gwen Stacy",
-            "email": "gwen.stacy@spiderverse.edu",
+            "email": "gwen.stacy@pyrank.edu",
             "reg_number": "RA2111003010389",
-            "password": "spiderpass",
+            "password": "pyrank2026",
             "avatar": "gwen",
             "points": 1500,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5, 6, 7, 8, 9]),
@@ -166,10 +166,10 @@ def init_db():
         },
         {
             "name": "Miguel O'Hara",
-            "email": "miguel.ohara@spiderverse.edu",
+            "email": "miguel.ohara@pyrank.edu",
             "reg_number": "RA2111003010411",
-            "password": "spiderpass",
-            "avatar": "spider-2099",
+            "password": "pyrank2026",
+            "avatar": "avatar-blue",
             "points": 1200,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5, 6, 7, 8]),
             "time_spent_seconds": 3890,
@@ -177,10 +177,10 @@ def init_db():
         },
         {
             "name": "Pavitr Prabhakar",
-            "email": "pavitr.p@spiderverse.edu",
+            "email": "pavitr.p@pyrank.edu",
             "reg_number": "RA2111003010530",
-            "password": "spiderpass",
-            "avatar": "spider-india",
+            "password": "pyrank2026",
+            "avatar": "avatar-gold",
             "points": 800,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5, 6]),
             "time_spent_seconds": 2800,
@@ -188,10 +188,10 @@ def init_db():
         },
         {
             "name": "Hobie Brown",
-            "email": "hobie.punk@spiderverse.edu",
+            "email": "hobie.punk@pyrank.edu",
             "reg_number": "RA2111003010672",
-            "password": "spiderpass",
-            "avatar": "spider-punk",
+            "password": "pyrank2026",
+            "avatar": "avatar-purple",
             "points": 600,
             "completed_challenges": json.dumps([1, 2, 3, 4, 5]),
             "time_spent_seconds": 1950,
@@ -199,9 +199,9 @@ def init_db():
         },
         {
             "name": "Peni Parker",
-            "email": "peni.spdr@spiderverse.edu",
+            "email": "peni.spdr@pyrank.edu",
             "reg_number": "RA2111003010788",
-            "password": "spiderpass",
+            "password": "pyrank2026",
             "avatar": "peni",
             "points": 400,
             "completed_challenges": json.dumps([1, 2, 3, 4]),
@@ -210,9 +210,9 @@ def init_db():
         },
         {
             "name": "Peter Parker",
-            "email": "peter.parker@spiderverse.edu",
+            "email": "peter.parker@pyrank.edu",
             "reg_number": "RA2111003010142",
-            "password": "spiderpass",
+            "password": "pyrank2026",
             "avatar": "classic",
             "points": 100,
             "completed_challenges": json.dumps([1]),
@@ -220,9 +220,9 @@ def init_db():
             "role": "student"
         },
         {
-            "name": "spiderman",
-            "email": "spiderman@spiderverse.edu",
-            "reg_number": "spiderman",
+            "name": "admin",
+            "email": "admin@pyrank.edu",
+            "reg_number": "admin",
             "password": "pg123",
             "avatar": "symbiote",
             "points": 1800,

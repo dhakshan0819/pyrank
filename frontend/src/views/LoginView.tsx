@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { User } from '../types';
 import { api } from '../utils/api';
-import { SPIDER_AVATARS } from '../utils/mockData';
+import { PLAYER_AVATARS } from '../utils/mockData';
 import { sounds } from '../utils/soundEffects';
 import { DigitalRainCanvas } from '../components/DigitalRainCanvas';
 
@@ -60,7 +60,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
     const handleKey = (e: KeyboardEvent) => {
       if ((e.ctrlKey && e.shiftKey && (e.key === 'A' || e.key === 'a')) || (e.altKey && (e.key === 'A' || e.key === 'a'))) {
         e.preventDefault();
-        sounds.playWebShoot();
+        sounds.playClick();
         setShowAdminModal(true);
         setAdminModalError('');
         setAdminModalUser('');
@@ -73,7 +73,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
 
   // Handle Quick Demo Login
   const handleQuickLogin = async (demoEmail: string, demoPass: string = 'spiderpass', demoName?: string, demoReg?: string) => {
-    sounds.playWebShoot();
+    sounds.playClick();
     if (demoName) setName(demoName);
     if (demoReg) setRegNumber(demoReg);
     setEmail(demoEmail);
@@ -120,14 +120,14 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
 
       const inputUsername = (name || regNumber || email).trim();
 
-      // Case-sensitive check for Admin access (username: spiderman, password: pg123)
-      if (inputUsername.toLowerCase() === 'spiderman') {
-        if (inputUsername !== 'spiderman' || password !== 'pg123') {
+      // Case-sensitive check for Admin access (username: admin, password: pg123)
+      if (inputUsername.toLowerCase() === 'admin') {
+        if (inputUsername !== 'admin' || password !== 'pg123') {
           throw new Error('Invalid Admin credentials.');
         }
       }
 
-      sounds.playWebShoot();
+      sounds.playClick();
       const ident = email.trim() || regNumber.trim() || name.trim();
       const user = await api.login(ident, password, regNumber.trim(), name.trim(), department.trim());
       sounds.playSuccess();
@@ -165,7 +165,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
         throw new Error('Please enter both Admin Username and Passcode.');
       }
 
-      if (u !== 'spiderman') {
+      if (u !== 'admin') {
         throw new Error('ACCESS DENIED: Invalid Admin credentials.');
       }
 
@@ -173,8 +173,8 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
         throw new Error('ACCESS DENIED: Invalid Admin credentials.');
       }
 
-      sounds.playWebShoot();
-      const adminUser = await api.login('spiderman', p, 'spiderman', 'spiderman');
+      sounds.playClick();
+      const adminUser = await api.login('admin', p, 'admin', 'admin');
       sounds.playSuccess();
       setShowAdminModal(false);
       onLoginSuccess(adminUser);
@@ -250,7 +250,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
               <div className="flex items-center gap-3">
                 <div
                   onClick={() => {
-                    sounds.playWebShoot();
+                    sounds.playClick();
                     setShowAdminModal(true);
                     setAdminModalError('');
                     setAdminModalUser('');
@@ -297,7 +297,7 @@ export const LoginView: React.FC<LoginViewProps> = ({ onLoginSuccess }) => {
                     type="text"
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    placeholder="e.g. Peter Parker"
+                    placeholder="e.g. Demo Student"
                     className="w-full pl-10 pr-4 py-2 rounded-xl bg-[#080B18]/90 border border-slate-700 focus:border-[#F52245] text-xs text-white placeholder-slate-500 outline-none font-mono"
                   />
                 </div>

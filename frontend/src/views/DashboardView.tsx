@@ -150,7 +150,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
             return (
               <div
                 key={badge.id}
-                onClick={() => { sounds.playWebShoot(); setSelectedBadgeModal(badge); }}
+                onClick={() => { sounds.playClick(); setSelectedBadgeModal(badge); }}
                 className={`p-2.5 rounded-2xl border transition-all duration-300 flex flex-col items-center justify-between cursor-pointer group text-center relative ${isCompleted
                     ? 'bg-[#10182B] border-emerald-500/50 shadow-[0_0_15px_rgba(16,185,129,0.25)] hover:border-emerald-400 hover:scale-105'
                     : 'bg-[#080B18]/60 border-slate-800/80 hover:border-slate-700 opacity-60 hover:opacity-100'
@@ -212,7 +212,7 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
         </div>
 
         <button
-          onClick={() => { sounds.playWebShoot(); onOpenProgression(); }}
+          onClick={() => { sounds.playClick(); onOpenProgression(); }}
           className="w-full sm:w-auto px-6 py-3.5 rounded-2xl font-heading font-bold text-xs uppercase tracking-wider text-white bg-gradient-to-r from-purple-600 via-indigo-600 to-[#087CFF] hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(139,53,255,0.4)] flex items-center justify-center gap-2 shrink-0"
         >
           <Compass className="w-4 h-4 text-[#00F0FF]" />

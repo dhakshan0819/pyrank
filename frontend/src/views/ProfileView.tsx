@@ -17,7 +17,7 @@ import {
 } from 'lucide-react';
 import { StudentProfileData, User } from '../types';
 import { api } from '../utils/api';
-import { SPIDER_AVATARS } from '../utils/mockData';
+import { PLAYER_AVATARS } from '../utils/mockData';
 import { sounds } from '../utils/soundEffects';
 
 interface ProfileViewProps {
@@ -38,7 +38,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ user }) => {
     } catch {}
   };
 
-  const avatarInfo = SPIDER_AVATARS[user.avatar] || SPIDER_AVATARS.classic;
+  const avatarInfo = PLAYER_AVATARS[user.avatar] || PLAYER_AVATARS.classic;
 
   if (!profile) {
     return (
@@ -62,7 +62,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ user }) => {
         <div className="flex flex-col md:flex-row items-center gap-6 sm:gap-8 relative z-10">
           
           {/* Avatar Icon */}
-          <div className="relative group cursor-pointer" onClick={() => sounds.playWebShoot()}>
+          <div className="relative group cursor-pointer" onClick={() => sounds.playClick()}>
             <div 
               className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl p-1.5 flex items-center justify-center text-4xl font-heading font-black shadow-2xl transition-transform group-hover:scale-105"
               style={{ 
@@ -84,7 +84,7 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ user }) => {
           <div className="text-center md:text-left flex-1">
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mb-1.5">
               <span className="text-xs px-2.5 py-0.5 rounded-full font-mono font-bold bg-[#F52245]/20 text-[#F52245] border border-[#F52245]/40 uppercase tracking-wider">
-                Spider-Verse Cadet
+                PyRank Cadet
               </span>
               <span className="text-xs px-2.5 py-0.5 rounded-full font-mono font-bold bg-purple-500/20 text-purple-300 border border-purple-500/40">
                 {avatarInfo.label}

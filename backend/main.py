@@ -20,7 +20,7 @@ from database import (
 )
 from executor import execute_user_code, test_user_solution
 
-app = FastAPI(title="SPIDER-CODE ARENA API", version="2.0.0")
+app = FastAPI(title="PyRank Arena API", version="2.0.0")
 
 # Enable high-throughput GZip compression for LAN bandwidth efficiency
 app.add_middleware(GZipMiddleware, minimum_size=1000)
@@ -120,28 +120,28 @@ def login(req: LoginRequest):
     raw_dept = (req.department or "").strip()
 
     # --- ADMIN CASE-SENSITIVE AUTHENTICATION ---
-    # Username: "spiderman" | Password: "pg123" (strictly case sensitive)
+    # Username: "admin" | Password: "pg123" (strictly case sensitive)
     possible_usernames = [raw_name, raw_reg, raw_ident]
-    is_admin_attempt = any(u.lower() == "spiderman" for u in possible_usernames if u)
+    is_admin_attempt = any(u.lower() == "admin" for u in possible_usernames if u)
     
     if is_admin_attempt:
-        exact_username_match = any(u == "spiderman" for u in possible_usernames)
+        exact_username_match = any(u == "admin" for u in possible_usernames)
         exact_password_match = password == "pg123"
         
         if exact_username_match and exact_password_match:
-            cursor.execute("SELECT * FROM users WHERE name = 'spiderman' OR reg_number = 'spiderman'")
+            cursor.execute("SELECT * FROM users WHERE name = 'admin' OR reg_number = 'admin'")
             admin_user = cursor.fetchone()
             if not admin_user:
                 now_iso = datetime.utcnow().isoformat()
                 cursor.execute("""
                     INSERT INTO users (name, email, reg_number, password, avatar, points, completed_challenges, time_spent_seconds, role, created_at)
-                    VALUES ('spiderman', 'spiderman@spiderverse.edu', 'spiderman', 'pg123', 'symbiote', 1800, '[]', 0, 'admin', ?)
+                    VALUES ('admin', 'admin@pyrank.edu', 'admin', 'pg123', 'symbiote', 1800, '[]', 0, 'admin', ?)
                 """, (now_iso,))
                 conn.commit()
                 admin_id = cursor.lastrowid
             else:
                 admin_id = admin_user["id"]
-                cursor.execute("UPDATE users SET name = 'spiderman', reg_number = 'spiderman', password = 'pg123', role = 'admin' WHERE id = ?", (admin_id,))
+                cursor.execute("UPDATE users SET name = 'admin', reg_number = 'admin', password = 'pg123', role = 'admin' WHERE id = ?", (admin_id,))
                 conn.commit()
                 
             cursor.execute("SELECT * FROM users WHERE id = ?", (admin_id,))
@@ -152,9 +152,9 @@ def login(req: LoginRequest):
                 "status": "success",
                 "user": {
                     "id": admin_user["id"],
-                    "name": "spiderman",
+                    "name": "admin",
                     "email": admin_user["email"],
-                    "reg_number": "spiderman",
+                    "reg_number": "admin",
                     "avatar": "symbiote",
                     "points": admin_user["points"] or 1800,
                     "completed_challenges": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
@@ -376,7 +376,7 @@ def test_smtp_configuration(req: TestEmailRequest):
         import smtplib
         from email.mime.text import MIMEText
 
-        msg = MIMEText("This is an official test email from the PyRank Spider-Code Debugging Arena. Your SMTP configuration is working perfectly!", "plain")
+        msg = MIMEText("This is an official test email from the PyRank Python Debugging Arena. Your SMTP configuration is working perfectly!", "plain")
         msg["Subject"] = "PyRank Arena - SMTP Email Test Successful"
         msg["From"] = cfg["smtp_from"] or cfg["smtp_user"]
         msg["To"] = req.recipient_email
@@ -436,8 +436,11 @@ def send_certificate_email(req: EmailCertificateRequest):
             from email.mime.image import MIMEImage
             import base64
 
+            cert_type = "Participation"
+            dept_display = (req.department or "General").strip().upper()
+
             msg = MIMEMultipart("related")
-            msg["Subject"] = f"Official {req.cert_type} Certificate - PyRank 2026: Spider-Code Arena"
+            msg["Subject"] = f"Official {cert_type} Certificate - PyRank 2026: Python Debugging Arena"
             msg["From"] = smtp_from
             msg["To"] = req.recipient_email
 
@@ -446,14 +449,14 @@ def send_certificate_email(req: EmailCertificateRequest):
             <body style="font-family: Arial, sans-serif; background-color: #080B18; color: #F5F7FF; padding: 30px;">
                 <div style="max-width: 650px; margin: auto; background: #0c1630; border: 2px solid #00F0FF; border-radius: 20px; padding: 30px; text-align: center;">
                     <h1 style="color: #00F0FF; margin-bottom: 5px;">PYRANK 2026</h1>
-                    <p style="color: #94A3B8; font-size: 13px; text-transform: uppercase;">Official Verified Credential • Sector 616</p>
+                    <p style="color: #94A3B8; font-size: 13px; text-transform: uppercase;">Official Verified Credential • SRCAS Programming Club</p>
                     <hr style="border: 1px solid #087CFF; margin: 20px 0;">
-                    <h2 style="color: #FFFFFF;">CERTIFICATE OF {req.cert_type.upper()}</h2>
+                    <h2 style="color: #FFFFFF;">CERTIFICATE OF {cert_type.upper()}</h2>
                     <p style="color: #94A3B8; font-size: 14px;">Proudly presented to:</p>
                     <h2 style="color: #38BDF8; font-size: 26px; text-transform: uppercase; margin: 10px 0;">{req.student_name}</h2>
-                    <p style="color: #00F0FF; font-weight: bold; font-size: 14px;">DEPARTMENT OF {req.department.upper()} • REGISTER NO: {req.reg_number}</p>
+                    <p style="color: #00F0FF; font-weight: bold; font-size: 14px;">{dept_display} • REGISTER NO: {req.reg_number}</p>
                     <p style="color: #CBD5E1; font-size: 13px; margin: 20px auto; max-width: 500px; line-height: 1.6;">
-                        In recognition of commendable participation and technical excellence in the PyRank Spider-Code Python Debugging Arena.
+                        In recognition of commendable participation and technical excellence in the PyRank Python Debugging Arena.
                     </p>
                     <p style="color: #64748B; font-size: 11px; margin-top: 25px;">
                         AUTHENTICITY TOKEN: {req.cert_hash or 'VERIFIED-PYR-2026'}

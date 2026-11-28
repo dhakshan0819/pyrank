@@ -48,7 +48,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
               PYRANK
             </span>
             <span className="text-[10px] font-mono text-purple-400 font-bold tracking-widest uppercase block mt-0.5">
-              SPIDER-CODE ADMIN
+              PYRANK ADMIN
             </span>
           </div>
         </div>
@@ -64,7 +64,7 @@ export const AdminSidebar: React.FC<AdminSidebarProps> = ({
                 key={item.id}
                 type="button"
                 onClick={() => {
-                  sounds.playWebShoot();
+                  sounds.playClick();
                   setActiveSection(item.id);
                 }}
                 className={`w-full flex items-center gap-3.5 px-4 py-3 rounded-2xl text-xs font-semibold tracking-wide transition-all duration-200 text-left ${isActive

@@ -1,5 +1,7 @@
-import React, { useState, useEffect } from 'react';
-import Editor from '@monaco-editor/react';
+import React, { useState, useEffect, useRef } from 'react';
+import Editor, { loader } from '@monaco-editor/react';
+
+loader.config({ paths: { vs: '/monaco/vs' } });
 import confetti from 'canvas-confetti';
 import {
   Play,
@@ -78,7 +80,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Execution outputs
-  const [terminalOutput, setTerminalOutput] = useState<string>('Spider-Verse Python 3.12 Holographic Compiler Online.\nReady for isolated execution...\n');
+  const [terminalOutput, setTerminalOutput] = useState<string>('PyRank Python 3.12 Compiler Online.\nReady for isolated execution...\n');
   const [testResults, setTestResults] = useState<TestResult[]>([]);
   const [submissionStatus, setSubmissionStatus] = useState<'idle' | 'success' | 'failed'>('idle');
   const [generalError, setGeneralError] = useState<string | null>(null);
@@ -97,8 +99,45 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
   // Countdown timer
   const [timeLeft, setTimeLeft] = useState(1200);
 
-  // Anti-Cheat: Copy & Paste Restriction
+  // Anti-Cheat: Copy & Paste Restriction (unlockable via Ctrl+Alt+1)
   const [copyPasteWarning, setCopyPasteWarning] = useState<string | null>(null);
+  const [allowCopyPaste, setAllowCopyPaste] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem('pyrank_allow_copy_paste') === 'true';
+    } catch {
+      return false;
+    }
+  });
+  const allowCopyPasteRef = useRef<boolean>(allowCopyPaste);
+
+  useEffect(() => {
+    allowCopyPasteRef.current = allowCopyPaste;
+    try {
+      sessionStorage.setItem('pyrank_allow_copy_paste', String(allowCopyPaste));
+    } catch {
+      // ignore storage errors
+    }
+  }, [allowCopyPaste]);
+
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.altKey && (e.key === '1' || e.code === 'Digit1')) {
+        e.preventDefault();
+        setAllowCopyPaste((prev) => {
+          const next = !prev;
+          setCopyPasteWarning(
+            next
+              ? 'UNLOCKED: Copy & Paste is now enabled across the Arena editor.'
+              : 'LOCKED: Copy & Paste restriction re-enabled.'
+          );
+          setTimeout(() => setCopyPasteWarning(null), 2500);
+          return next;
+        });
+      }
+    };
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, []);
 
   const triggerCopyPasteWarning = (action: 'COPY' | 'PASTE') => {
     sounds.playError();
@@ -122,7 +161,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
       const isPaste = (isCtrlOrCmd && (key === 'v' || keyCode === 86)) || (browserEvent.shiftKey && (key === 'insert' || keyCode === 45));
       const isCut = isCtrlOrCmd && (key === 'x' || keyCode === 88);
 
-      if (isCopy || isPaste || isCut) {
+      if ((isCopy || isPaste || isCut) && !allowCopyPasteRef.current) {
         e.preventDefault();
         e.stopPropagation();
         triggerCopyPasteWarning(isPaste ? 'PASTE' : 'COPY');
@@ -133,24 +172,28 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
     const domNode = editor.getDomNode();
     if (domNode) {
       domNode.addEventListener('paste', (e: ClipboardEvent) => {
+        if (allowCopyPasteRef.current) return;
         e.preventDefault();
         e.stopPropagation();
         triggerCopyPasteWarning('PASTE');
       }, true);
 
       domNode.addEventListener('copy', (e: ClipboardEvent) => {
+        if (allowCopyPasteRef.current) return;
         e.preventDefault();
         e.stopPropagation();
         triggerCopyPasteWarning('COPY');
       }, true);
 
       domNode.addEventListener('cut', (e: ClipboardEvent) => {
+        if (allowCopyPasteRef.current) return;
         e.preventDefault();
         e.stopPropagation();
         triggerCopyPasteWarning('COPY');
       }, true);
 
       domNode.addEventListener('drop', (e: DragEvent) => {
+        if (allowCopyPasteRef.current) return;
         e.preventDefault();
         e.stopPropagation();
         triggerCopyPasteWarning('PASTE');
@@ -188,7 +231,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
   };
 
   const handleRevealHint = (index: number) => {
-    sounds.playWebShoot();
+    sounds.playClick();
     if (!revealedHints.includes(index)) {
       const confirmMsg = `TACTICAL DECRYPTION WARNING:\nDecrypting Hint #${index + 1} will incur a -${penaltyPerHint} pts penalty deducted from your OVERALL SCORE.\n\nThis quest will still reward its full ${challenge.points} PTS upon completion.\n\nProceed with decryption?`;
       if (window.confirm(confirmMsg)) {
@@ -198,7 +241,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
   };
 
   const handleResetCode = () => {
-    sounds.playWebShoot();
+    sounds.playClick();
     if (window.confirm("Reset holographic code buffer to original corrupted state?")) {
       setCode(starterCode);
       setSubmissionStatus('idle');
@@ -214,7 +257,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
       alert(`QUEST #${challenge.id} IS LOCKED: You have already completed this quest and received its badge!`);
       return;
     }
-    sounds.playWebShoot();
+    sounds.playClick();
     setIsRunning(true);
     setActiveBottomTab('terminal');
     setGeneralError(null);
@@ -242,7 +285,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
       alert(`QUEST #${challenge.id} IS LOCKED: You have already completed this quest and received its badge!`);
       return;
     }
-    sounds.playWebShoot();
+    sounds.playClick();
     setIsSubmitting(true);
     setActiveBottomTab('tests');
     setGeneralError(null);
@@ -298,7 +341,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800 shrink-0">
         <div className="flex items-center gap-3">
           <button
-            onClick={() => { sounds.playWebShoot(); onBackToDashboard(); }}
+            onClick={() => { sounds.playClick(); onBackToDashboard(); }}
             className="p-2.5 rounded-xl bg-[#10182B] border border-slate-700 hover:border-[#00F0FF] text-slate-300 hover:text-white transition-all flex items-center gap-1.5 text-xs font-mono group"
           >
             <ChevronLeft className="w-4 h-4 text-[#00F0FF] group-hover:-translate-x-0.5 transition-transform" />
@@ -449,12 +492,12 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               </div>
             </div>
 
-            {/* Tactical Spider-Sense Hints */}
+            {/* Tactical Smart Hints */}
             <div>
               <div className="flex items-center justify-between mb-2">
                 <h4 className="text-xs font-heading font-bold uppercase tracking-wider text-purple-400 flex items-center gap-1.5">
                   <Lightbulb className="w-4 h-4 text-purple-400" />
-                  Spider-Sense Hints ({revealedHints.length}/{hints.length})
+                  Smart Hints ({revealedHints.length}/{hints.length})
                 </h4>
                 <span className="text-[10px] font-mono font-bold text-amber-300 bg-amber-950/40 border border-amber-500/30 px-2 py-0.5 rounded">
                   -{penaltyPerHint} pts from overall score / hint
@@ -576,10 +619,10 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
             {/* Monaco Editor with Anti-Cheat Event Guards */}
             <div
               className="flex-1 w-full bg-[#080B18] relative"
-              onCopy={(e) => { e.preventDefault(); e.stopPropagation(); triggerCopyPasteWarning('COPY'); }}
-              onPaste={(e) => { e.preventDefault(); e.stopPropagation(); triggerCopyPasteWarning('PASTE'); }}
-              onCut={(e) => { e.preventDefault(); e.stopPropagation(); triggerCopyPasteWarning('COPY'); }}
-              onContextMenu={(e) => { e.preventDefault(); e.stopPropagation(); }}
+              onCopy={(e) => { if (allowCopyPaste) return; e.preventDefault(); e.stopPropagation(); triggerCopyPasteWarning('COPY'); }}
+              onPaste={(e) => { if (allowCopyPaste) return; e.preventDefault(); e.stopPropagation(); triggerCopyPasteWarning('PASTE'); }}
+              onCut={(e) => { if (allowCopyPaste) return; e.preventDefault(); e.stopPropagation(); triggerCopyPasteWarning('COPY'); }}
+              onContextMenu={(e) => { if (allowCopyPaste) return; e.preventDefault(); e.stopPropagation(); }}
             >
               {copyPasteWarning && (
                 <div className="absolute top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl bg-rose-950/95 border-2 border-rose-500 text-rose-200 font-mono text-xs flex items-center gap-2.5 shadow-[0_0_35px_rgba(245,34,69,0.7)] animate-in fade-in slide-in-from-top-2 pointer-events-none">
@@ -608,8 +651,8 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                   cursorBlinking: 'smooth',
                   renderLineHighlight: 'all',
                   padding: { top: 12, bottom: 12 },
-                  contextmenu: false,
-                  dragAndDrop: false
+                  contextmenu: allowCopyPaste,
+                  dragAndDrop: allowCopyPaste
                 }}
               />
             </div>
@@ -776,7 +819,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               {QUEST_BADGES[challenge.id]?.title || challenge.title}
             </h3>
             <p className="text-xs font-mono text-slate-300 mt-1 max-w-sm mx-auto leading-relaxed">
-              {QUEST_BADGES[challenge.id]?.description || 'Sector telemetry restored. This official completion badge has been awarded and equipped to your Spider-Code Dashboard!'}
+              {QUEST_BADGES[challenge.id]?.description || 'Sector telemetry restored. This official completion badge has been awarded and equipped to your PyRank Dashboard!'}
             </p>
 
             <div className="mt-3 flex flex-col items-center gap-1">
@@ -794,7 +837,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
               <button
                 type="button"
                 onClick={() => {
-                  sounds.playWebShoot();
+                  sounds.playClick();
                   setShowBadgeModal(false);
                   onBackToDashboard();
                 }}
@@ -807,7 +850,7 @@ export const ArenaView: React.FC<ArenaViewProps> = ({
                 <button
                   type="button"
                   onClick={() => {
-                    sounds.playWebShoot();
+                    sounds.playClick();
                     setShowBadgeModal(false);
                     onNextChallenge(challenge.id + 1);
                   }}

@@ -14,7 +14,7 @@ export const QUEST_BADGES: Record<number, QuestBadgeInfo> = {
     image: '/badges/badge_01.png',
     difficulty: 'Beginner',
     points: 100,
-    description: 'Oscorp Web-Sensors syntax diagnostics repaired.'
+    description: 'Network sensor syntax diagnostics repaired.'
   },
   2: {
     id: 2,
@@ -22,7 +22,7 @@ export const QUEST_BADGES: Record<number, QuestBadgeInfo> = {
     image: '/badges/badge_02.png',
     difficulty: 'Beginner',
     points: 100,
-    description: 'Stark Suit HUD telemetry data types synchronized.'
+    description: 'Flight HUD telemetry data types synchronized.'
   },
   3: {
     id: 3,
@@ -38,7 +38,7 @@ export const QUEST_BADGES: Record<number, QuestBadgeInfo> = {
     image: '/badges/badge_04.png',
     difficulty: 'Beginner',
     points: 100,
-    description: 'Oscorp network encrypted telemetry frequency cipher decoded.'
+    description: 'Network encrypted telemetry frequency cipher decoded.'
   },
   5: {
     id: 5,
@@ -46,7 +46,7 @@ export const QUEST_BADGES: Record<number, QuestBadgeInfo> = {
     image: '/badges/badge_05.png',
     difficulty: 'Intermediate',
     points: 150,
-    description: 'Spider-Verse multiversal dimensional portal registry repaired.'
+    description: 'Multiversal network portal registry successfully repaired.'
   },
   6: {
     id: 6,
@@ -54,7 +54,7 @@ export const QUEST_BADGES: Record<number, QuestBadgeInfo> = {
     image: '/badges/badge_06.png',
     difficulty: 'Intermediate',
     points: 150,
-    description: 'Oscorp power grid database records and clusters restored.'
+    description: 'Power grid database records and clusters restored.'
   },
   7: {
     id: 7,
@@ -70,7 +70,7 @@ export const QUEST_BADGES: Record<number, QuestBadgeInfo> = {
     image: '/badges/badge_08.png',
     difficulty: 'Intermediate',
     points: 200,
-    description: 'Spider-Drone secure telemetry mission file recovered.'
+    description: 'Secure telemetry drone mission file recovered.'
   },
   9: {
     id: 9,
@@ -82,10 +82,10 @@ export const QUEST_BADGES: Record<number, QuestBadgeInfo> = {
   },
   10: {
     id: 10,
-    title: 'SPIDER-VERSE SYSTEM RECOVERY',
+    title: 'NEURAL NETWORK SYSTEM RECOVERY',
     image: '/badges/badge_10.png',
     difficulty: 'Hard',
     points: 300,
-    description: 'The Quantum Nexus Core stabilized. Spider-Verse saved!'
+    description: 'The Quantum Nexus Core stabilized. Network saved!'
   }
 };

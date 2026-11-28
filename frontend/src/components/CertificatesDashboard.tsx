@@ -44,7 +44,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
 
   // Generator Studio state: Student Name, Department Name, and Place of Rank (1ST, 2nd & 3rd)
   const firstStudent = students.length > 0 ? students[0] : null;
-  const [studentName, setStudentName] = useState<string>(firstStudent?.name || 'Peter Parker');
+  const [studentName, setStudentName] = useState<string>(firstStudent?.name || 'Demo Student');
   const [departmentName, setDepartmentName] = useState<string>(firstStudent?.department || 'Computer Science and Engineering');
   const [regNumber, setRegNumber] = useState<string>(firstStudent?.reg_number || 'RA2111003010142');
   const [rankPlace, setRankPlace] = useState<'1ST' | '2ND' | '3RD' | 'PARTICIPATION'>('1ST');
@@ -58,12 +58,12 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
 
   const isRankCert = rankPlace === '1ST' || rankPlace === '2ND' || rankPlace === '3RD';
 
-  const [customEventTitle, setCustomEventTitle] = useState('PYRANK 2026: SPIDER-CODE PYTHON DEBUGGING ARENA');
+  const [customEventTitle, setCustomEventTitle] = useState('PYRANK 2026: PYRANK PYTHON DEBUGGING ARENA');
   const [customOrg, setCustomOrg] = useState('PROGRAMMING CLUB & DEPARTMENT OF COMPUTER SCIENCE');
   const [customDate, setCustomDate] = useState('November 28, 2026');
   const [signatory1Name, setSignatory1Name] = useState('Dr. K. R. Sharma');
   const [signatory1Role, setSignatory1Role] = useState('Faculty Coordinator, CSE');
-  const [signatory2Name, setSignatory2Name] = useState('Spider-Verse Convener');
+  const [signatory2Name, setSignatory2Name] = useState('PyRank Convener');
   const [signatory2Role, setSignatory2Role] = useState('Programming Club Lead');
   const [themeTemplate, setThemeTemplate] = useState<'cyber' | 'gold' | 'emerald'>('gold');
 
@@ -71,7 +71,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
 
   // Auto-sync initial student values when students load
   useEffect(() => {
-    if (students.length > 0 && studentName === 'Peter Parker') {
+    if (students.length > 0 && studentName === 'Demo Student') {
       setStudentName(students[0].name);
       if (students[0].department) setDepartmentName(students[0].department);
       if (students[0].reg_number) setRegNumber(students[0].reg_number);
@@ -96,7 +96,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
 
   // Handle Master OPEN Certificates
   const handleOpenCertificates = async () => {
-    sounds.playWebShoot();
+    sounds.playClick();
     setLoading(true);
     setFeedbackMsg(null);
     try {
@@ -119,7 +119,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
 
   // Handle Master CLOSE Certificates
   const handleCloseCertificates = async () => {
-    sounds.playWebShoot();
+    sounds.playClick();
     setLoading(true);
     setFeedbackMsg(null);
     try {
@@ -143,7 +143,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
 
   const handleDownloadPNG = async () => {
-    sounds.playWebShoot();
+    sounds.playClick();
     setIsGenerating(true);
     try {
       const canvas = canvasRef.current || document.createElement('canvas');
@@ -194,9 +194,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
 
       // 3. Draw Dynamic Department Name flanked by navy lines
       const effectiveDept = departmentName.trim() || 'Computer Science & Engineering';
-      const deptDisplay = effectiveDept.toUpperCase().startsWith('DEPARTMENT OF')
-        ? effectiveDept.toUpperCase()
-        : `DEPARTMENT OF ${effectiveDept.toUpperCase()}`;
+      const deptDisplay = effectiveDept.toUpperCase();
 
       ctx.save();
       ctx.textAlign = 'center';
@@ -293,7 +291,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
         <button
           type="button"
           onClick={() => {
-            sounds.playWebShoot();
+            sounds.playClick();
             setActiveTab('control');
           }}
           className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-heading text-xs font-bold uppercase tracking-wider transition-all ${activeTab === 'control'
@@ -308,7 +306,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
         <button
           type="button"
           onClick={() => {
-            sounds.playWebShoot();
+            sounds.playClick();
             setActiveTab('studio');
           }}
           className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-heading text-xs font-bold uppercase tracking-wider transition-all ${activeTab === 'studio'
@@ -475,7 +473,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
             {/* Simulated Sidebar Widget */}
             <div className="w-60 bg-[#080B18] border border-slate-800 rounded-2xl p-3 space-y-1 font-mono text-xs">
               <div className="px-3 py-2 text-slate-500 rounded-xl">Dashboard</div>
-              <div className="px-3 py-2 text-slate-500 rounded-xl">Web Matrix</div>
+              <div className="px-3 py-2 text-slate-500 rounded-xl">Code Matrix</div>
               <div className="px-3 py-2 text-slate-500 rounded-xl">Rankings</div>
 
               {isOpen ? (
@@ -525,7 +523,7 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
                 type="text"
                 value={studentName}
                 onChange={e => setStudentName(e.target.value)}
-                placeholder="Enter Student Name (e.g. Peter Parker)..."
+                placeholder="Enter Student Name (e.g. Demo Student)..."
                 className="w-full px-3.5 py-2.5 rounded-xl bg-[#080B18] border border-slate-700 focus:border-[#00F0FF] text-xs text-white font-mono outline-none transition-all shadow-inner"
               />
             </div>
@@ -674,10 +672,8 @@ export const CertificatesDashboard: React.FC<CertificatesDashboardProps> = ({
                   }}
                 >
                   {departmentName.trim()
-                    ? departmentName.toUpperCase().startsWith('DEPARTMENT OF')
-                      ? departmentName.toUpperCase()
-                      : `DEPARTMENT OF ${departmentName.toUpperCase()}`
-                    : 'DEPARTMENT OF COMPUTER SCIENCE'}
+                    ? departmentName.trim().toUpperCase()
+                    : 'COMPUTER SCIENCE'}
                 </span>
                 <div className="h-[1.5px] sm:h-[2px] bg-[#171B38] flex-1 max-w-[120px]" />
               </div>

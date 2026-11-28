@@ -37,19 +37,15 @@ export const StudentCertificateView: React.FC<StudentCertificateViewProps> = ({ 
   const [emailSuccessMsg, setEmailSuccessMsg] = useState<string | null>(null);
   const [emailErrorMsg, setEmailErrorMsg] = useState<string | null>(null);
 
-  const completedCount = user.completed_challenges?.length || 0;
-  const isMasterClearer = completedCount >= 10;
-  const certType = isMasterClearer ? 'Mastery' : 'Participation';
+  const certType = 'Participation';
   const certHash = `PYR-2026-${(user.reg_number || 'RA0000').toUpperCase()}-${Math.abs((user.id || 1) * 7919).toString(16).toUpperCase()}`;
 
-  const displayEffectiveName = studentName.trim() || user.name || 'Spider Cadet';
+  const displayEffectiveName = studentName.trim() || user.name || 'Student';
   const displayEffectiveDept = department.trim()
-    ? department.toUpperCase().startsWith('DEPARTMENT OF')
-      ? department.toUpperCase()
-      : `DEPARTMENT OF ${department.toUpperCase()}`
+    ? department.trim().toUpperCase()
     : user.department
-    ? `DEPARTMENT OF ${user.department.toUpperCase()}`
-    : 'DEPARTMENT OF COMPUTER SCIENCE';
+    ? user.department.trim().toUpperCase()
+    : 'COMPUTER SCIENCE';
 
   // Draw the high-resolution certificate on an HTML5 canvas for PNG download and Email attachment
   const drawCertificateToCanvas = async (canvas: HTMLCanvasElement): Promise<void> => {
@@ -133,9 +129,50 @@ export const StudentCertificateView: React.FC<StudentCertificateViewProps> = ({ 
     ctx.restore();
   };
 
+  // Generate Participation Certificate and immediately send it to the user's email ID
+  const handleGenerateCertificate = async () => {
+    const recipient = (targetEmail || user.email || '').trim();
+    if (!recipient || !recipient.includes('@') || !recipient.includes('.')) {
+      sounds.playClick();
+      setEmailErrorMsg('Please enter a valid email address to receive your certificate.');
+      setEmailModalOpen(true);
+      return;
+    }
+
+    sounds.playClick();
+    setIsGenerating(true);
+    setEmailErrorMsg(null);
+    setEmailSuccessMsg(null);
+    try {
+      const canvas = canvasRef.current || document.createElement('canvas');
+      await drawCertificateToCanvas(canvas);
+      const base64Png = canvas.toDataURL('image/png');
+
+      const res = await api.sendCertificateEmail({
+        user_id: user.id,
+        recipient_email: recipient,
+        student_name: displayEffectiveName,
+        department: displayEffectiveDept,
+        reg_number: user.reg_number,
+        cert_type: 'Participation',
+        cert_hash: certHash,
+        png_base64: base64Png
+      });
+
+      sounds.playSuccess();
+      setEmailSuccessMsg(res.message || `Participation certificate generated and sent to ${recipient}!`);
+    } catch (err: any) {
+      console.error('Error generating and sending certificate:', err);
+      sounds.playError();
+      setEmailErrorMsg(err?.message || 'Failed to send certificate to your email. Please check SMTP/network.');
+    } finally {
+      setIsGenerating(false);
+    }
+  };
+
   // Download High-Resolution PNG (2048x1364)
   const handleDownloadPNG = async () => {
-    sounds.playWebShoot();
+    sounds.playClick();
     setIsGenerating(true);
     try {
       const canvas = canvasRef.current || document.createElement('canvas');
@@ -144,7 +181,7 @@ export const StudentCertificateView: React.FC<StudentCertificateViewProps> = ({ 
       const cleanName = displayEffectiveName.replace(/[^a-zA-Z0-9]/g, '_');
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
-      a.download = `PyRank_${certType}_Certificate_${cleanName}.png`;
+      a.download = `PyRank_Participation_Certificate_${cleanName}.png`;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -158,7 +195,7 @@ export const StudentCertificateView: React.FC<StudentCertificateViewProps> = ({ 
   };
 
   const handlePrint = () => {
-    sounds.playWebShoot();
+    sounds.playClick();
     window.print();
   };
 
@@ -170,7 +207,7 @@ export const StudentCertificateView: React.FC<StudentCertificateViewProps> = ({ 
       return;
     }
 
-    sounds.playWebShoot();
+    sounds.playClick();
     setIsSending(true);
     setEmailErrorMsg(null);
     setEmailSuccessMsg(null);
@@ -207,12 +244,12 @@ export const StudentCertificateView: React.FC<StudentCertificateViewProps> = ({ 
 
   // Compose in Gmail / Webmail
   const handleOpenInWebmail = () => {
-    sounds.playWebShoot();
+    sounds.playClick();
     const subject = encodeURIComponent(`Official Participation Certificate - PyRank 2026: ${displayEffectiveName}`);
     const body = encodeURIComponent(
       `Dear ${displayEffectiveName},
 
-Congratulations on your active participation in PyRank 2026: Spider-Code Python Debugging Arena organized by the Programming Club of SRCAS!
+Congratulations on your active participation in PyRank 2026: PyRank Python Debugging Arena organized by the Programming Club of SRCAS!
 
 OFFICIAL CREDENTIAL DETAILS:
 • Recipient Name: ${displayEffectiveName}
@@ -221,7 +258,7 @@ OFFICIAL CREDENTIAL DETAILS:
 • Event: PyRank 2026: Python Debugging Competition
 • Organizing Body: Programming Club & Department of Computer Science, SRCAS
 • Credential Hash: ${certHash}
-• Verification Portal: https://pyrank.spiderverse.edu/verify
+• Verification Portal: https://pyrank.edu/verify
 
 Issued by:
 Programming Club, SRCAS
@@ -255,14 +292,21 @@ Keep Coding. Keep Conquering.`
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={() => {
-              sounds.playWebShoot();
-              setEmailModalOpen(true);
-            }}
-            className="px-4 py-2.5 rounded-xl font-heading text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-purple-600 via-pink-600 to-[#F52245] hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(245,34,69,0.35)] flex items-center gap-2 cursor-pointer"
+            disabled={isGenerating}
+            onClick={handleGenerateCertificate}
+            className="px-5 py-2.5 rounded-xl font-heading text-xs font-bold uppercase tracking-wider text-white bg-gradient-to-r from-purple-600 via-pink-600 to-[#F52245] hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(245,34,69,0.35)] flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
-            <Mail className="w-4 h-4" />
-            <span>Send to Mail</span>
+            {isGenerating ? (
+              <>
+                <RefreshCw className="w-4 h-4 animate-spin" />
+                <span>Generating & Sending...</span>
+              </>
+            ) : (
+              <>
+                <Sparkles className="w-4 h-4" />
+                <span>Generate Certificate</span>
+              </>
+            )}
           </button>
 
           <button
@@ -278,19 +322,10 @@ Keep Coding. Keep Conquering.`
             type="button"
             disabled={isGenerating}
             onClick={handleDownloadPNG}
-            className="px-5 py-2.5 rounded-xl font-heading text-xs font-bold uppercase tracking-wider text-black bg-gradient-to-r from-[#087CFF] to-[#00F0FF] hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(8,124,255,0.4)] flex items-center gap-2 cursor-pointer disabled:opacity-50"
+            className="px-4 py-2.5 rounded-xl font-heading text-xs font-bold uppercase tracking-wider text-black bg-gradient-to-r from-[#087CFF] to-[#00F0FF] hover:brightness-110 active:scale-95 transition-all shadow-[0_0_20px_rgba(8,124,255,0.4)] flex items-center gap-2 cursor-pointer disabled:opacity-50"
           >
-            {isGenerating ? (
-              <>
-                <RefreshCw className="w-4 h-4 animate-spin text-black" />
-                <span>Generating...</span>
-              </>
-            ) : (
-              <>
-                <Download className="w-4 h-4" />
-                <span>Download PNG</span>
-              </>
-            )}
+            <Download className="w-4 h-4" />
+            <span>Download PNG</span>
           </button>
         </div>
       </div>
@@ -346,22 +381,56 @@ Keep Coding. Keep Conquering.`
 
           </div>
 
-          {/* SEND TO MAIL Action Button */}
-          <div className="shrink-0 flex items-center">
+          {/* GENERATE & SEND TO MAIL Action Button */}
+          <div className="shrink-0 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+            <button
+              type="button"
+              disabled={isGenerating}
+              onClick={handleGenerateCertificate}
+              className="w-full sm:w-auto px-6 py-3 rounded-xl font-heading font-black text-xs uppercase tracking-wider text-white bg-gradient-to-r from-purple-600 via-pink-600 to-[#F52245] hover:brightness-110 active:scale-95 transition-all shadow-[0_0_25px_rgba(245,34,69,0.4)] flex items-center justify-center gap-2.5 cursor-pointer disabled:opacity-50"
+            >
+              {isGenerating ? (
+                <>
+                  <RefreshCw className="w-4 h-4 animate-spin text-white" />
+                  <span>GENERATING...</span>
+                </>
+              ) : (
+                <>
+                  <Send className="w-4 h-4 text-white" />
+                  <span>GENERATE CERTIFICATE</span>
+                </>
+              )}
+            </button>
+
             <button
               type="button"
               onClick={() => {
-                sounds.playWebShoot();
+                sounds.playClick();
                 setEmailModalOpen(true);
               }}
-              className="w-full sm:w-auto px-6 py-3 rounded-xl font-heading font-black text-xs uppercase tracking-wider text-white bg-gradient-to-r from-purple-600 via-pink-600 to-[#F52245] hover:brightness-110 active:scale-95 transition-all shadow-[0_0_25px_rgba(245,34,69,0.4)] flex items-center justify-center gap-2.5 cursor-pointer"
+              className="px-4 py-3 rounded-xl font-mono font-bold text-xs text-cyan-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 border border-slate-700 transition-all flex items-center justify-center gap-1.5 cursor-pointer"
+              title="Change target email address"
             >
-              <Mail className="w-4 h-4 text-white" />
-              <span>SEND TO MAIL</span>
+              <Mail className="w-3.5 h-3.5" />
+              <span>Email Options</span>
             </button>
           </div>
 
         </div>
+
+        {/* Inline Feedback Banner for Generate & Send */}
+        {emailSuccessMsg && (
+          <div className="mt-4 p-3.5 rounded-xl bg-emerald-950/80 border border-emerald-500/50 text-emerald-300 text-xs font-mono flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4 shrink-0 text-emerald-400" />
+            <span>{emailSuccessMsg}</span>
+          </div>
+        )}
+        {emailErrorMsg && !emailModalOpen && (
+          <div className="mt-4 p-3.5 rounded-xl bg-rose-950/80 border border-rose-500/50 text-rose-300 text-xs font-mono flex items-center gap-2">
+            <AlertCircle className="w-4 h-4 shrink-0 text-rose-400" />
+            <span>{emailErrorMsg}</span>
+          </div>
+        )}
       </div>
 
       {/* =========================================================================

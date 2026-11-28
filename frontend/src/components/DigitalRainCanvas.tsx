@@ -24,8 +24,8 @@ export const DigitalRainCanvas: React.FC<DigitalRainCanvasProps> = ({ opacity = 
     };
     window.addEventListener('resize', handleResize);
 
-    // Characters: spider-verse symbols, python symbols, hex, katakana
-    const chars = 'SPIDER0123456789DEF<>/{}[]+=*~#$!?λπΩ';
+    // Characters: python symbols, hex, katakana
+    const chars = 'PYRANK0123456789DEF<>/{}[]+=*~#$!?λπΩ';
     const fontSize = 14;
     const columns = Math.floor(width / fontSize);
     const drops: number[] = [];
@@ -46,9 +46,9 @@ export const DigitalRainCanvas: React.FC<DigitalRainCanvasProps> = ({ opacity = 
         const x = i * fontSize;
         const y = drops[i] * fontSize;
 
-        // Colors: alternate between Spider Red, Cyber Cyan, and Electric Blue
+        // Colors: alternate between accent red, Cyber Cyan, and Electric Blue
         if (i % 3 === 0) {
-          ctx.fillStyle = '#F52245'; // Spider Red
+          ctx.fillStyle = '#F52245'; // Accent Red
           ctx.shadowColor = 'rgba(245, 34, 69, 0.8)';
         } else if (i % 3 === 1) {
           ctx.fillStyle = '#00F0FF'; // Neon Cyan

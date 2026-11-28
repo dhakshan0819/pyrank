@@ -4,9 +4,9 @@ import { INITIAL_CHALLENGES, MOCK_LEADERBOARD, MOCK_USER } from './mockData';
 const BASE_URL = '/api';
 
 // Local storage keys
-const USER_KEY = 'spider_code_user';
-const CHALLENGES_KEY = 'spider_code_challenges';
-const LEADERBOARD_KEY = 'spider_code_leaderboard';
+const USER_KEY = 'pyrank_user';
+const CHALLENGES_KEY = 'pyrank_challenges';
+const LEADERBOARD_KEY = 'pyrank_leaderboard';
 
 export function getStoredUser(): User {
   const stored = localStorage.getItem(USER_KEY);
@@ -139,15 +139,15 @@ export const api = {
     }
 
     // Mock fallback
-    const isSpiderman = emailOrReg === 'spiderman' || name === 'spiderman' || regNumber === 'spiderman';
-    if (isSpiderman) {
+    const isAdmin = emailOrReg === 'admin' || name === 'admin' || regNumber === 'admin';
+    if (isAdmin) {
       if (password === 'pg123') {
         const adminUser: User = {
           id: 999,
-          name: 'spiderman',
-          email: 'spiderman@spiderverse.edu',
-          reg_number: 'spiderman',
-          avatar: 'symbiote',
+          name: 'admin',
+          email: 'admin@pyrank.edu',
+          reg_number: 'admin',
+          avatar: 'admin',
           points: 1800,
           completed_challenges: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
           time_spent_seconds: 1200,
@@ -162,14 +162,14 @@ export const api = {
 
     const user: User = {
       ...MOCK_USER,
-      name: name || (emailOrReg.includes('@') ? emailOrReg.split('@')[0].replace('.', ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Spider Cadet'),
-      email: emailOrReg.includes('@') ? emailOrReg : `${(name || 'cadet').toLowerCase().replace(/\s+/g, '.')}@spiderverse.edu`,
+      name: name || (emailOrReg.includes('@') ? emailOrReg.split('@')[0].replace('.', ' ').replace(/\b\w/g, c => c.toUpperCase()) : 'Student'),
+      email: emailOrReg.includes('@') ? emailOrReg : `${(name || 'cadet').toLowerCase().replace(/\s+/g, '.')}@pyrank.edu`,
       reg_number: regNumber || (emailOrReg.toUpperCase().startsWith('RA') ? emailOrReg : 'RA2111003010142')
     };
     if (emailOrReg.includes('admin') && password === 'pg123') {
       user.role = 'admin';
-      user.name = 'spiderman';
-      user.reg_number = 'spiderman';
+      user.name = 'admin';
+      user.reg_number = 'admin';
     }
     setStoredUser(user);
     return user;
@@ -409,12 +409,12 @@ export const api = {
         time_spent_seconds: user.time_spent_seconds
       },
       achievements: [
-        { id: 'first_web_slinger', name: 'First Web Slinger', desc: 'Repaired Challenge 01 (Oscorp Web-Sensors)', unlocked: completed.includes(1), icon: 'zap' },
+        { id: 'first_debugger', name: 'First Debugger', desc: 'Fixed Challenge 01 (Network Sensors)', unlocked: completed.includes(1), icon: 'zap' },
         { id: 'bug_hunter', name: 'Bug Hunter', desc: 'Conquered at least 3 debugging missions', unlocked: completed.length >= 3, icon: 'shield' },
         { id: 'syntax_smasher', name: 'Syntax Smasher', desc: 'Cleared all 4 Beginner sector systems', unlocked: [1, 2, 3, 4].every(i => completed.includes(i)), icon: 'code' },
         { id: 'code_defender', name: 'Code Defender', desc: 'Completed all 4 Intermediate sector systems', unlocked: [5, 6, 7, 8].every(i => completed.includes(i)), icon: 'award' },
         { id: 'master_debugger', name: 'Master Debugger', desc: 'Conquered Hard Challenge 09 Nanite Queue', unlocked: completed.includes(9), icon: 'cpu' },
-        { id: 'spiderverse_champion', name: 'Spider-Verse Champion', desc: 'Saved the entire Spider-Verse by completing all 10 challenges', unlocked: completed.length >= 10, icon: 'crown' }
+        { id: 'pyrank_champion', name: 'PyRank Champion', desc: 'Completed all 10 challenges in the PyRank Arena', unlocked: completed.length >= 10, icon: 'crown' }
       ],
       history: [
         { challenge_id: 1, title: 'Syntax Error Challenge', difficulty: 'Beginner', passed: true, score: '4/4', runtime_ms: 22.4, timestamp: 'Today, 14:30' }
@@ -437,8 +437,8 @@ export const api = {
         return await res.json();
       }
     } catch (err) { }
-    const localUnlocked = localStorage.getItem('spider_global_unlocked') === '1';
-    const startStr = localStorage.getItem('spider_competition_start');
+    const localUnlocked = localStorage.getItem('pyrank_global_unlocked') === '1';
+    const startStr = localStorage.getItem('pyrank_competition_start');
     const elapsed = (localUnlocked && startStr) ? Math.max(0, Math.floor((Date.now() - Number(startStr)) / 1000)) : 0;
     return {
       unlocked: localUnlocked,
@@ -453,13 +453,13 @@ export const api = {
     try {
       const res = await fetch(`${BASE_URL}/admin/competition/unlock`, { method: 'POST' });
       if (res.ok) {
-        localStorage.setItem('spider_global_unlocked', '1');
-        localStorage.setItem('spider_competition_start', String(Date.now()));
+        localStorage.setItem('pyrank_global_unlocked', '1');
+        localStorage.setItem('pyrank_competition_start', String(Date.now()));
         return await res.json();
       }
     } catch (err) { }
-    localStorage.setItem('spider_global_unlocked', '1');
-    localStorage.setItem('spider_competition_start', String(Date.now()));
+    localStorage.setItem('pyrank_global_unlocked', '1');
+    localStorage.setItem('pyrank_competition_start', String(Date.now()));
     return {
       status: 'success',
       unlocked: true,
@@ -472,11 +472,11 @@ export const api = {
     try {
       const res = await fetch(`${BASE_URL}/admin/competition/lock`, { method: 'POST' });
       if (res.ok) {
-        localStorage.setItem('spider_global_unlocked', '0');
+        localStorage.setItem('pyrank_global_unlocked', '0');
         return await res.json();
       }
     } catch (err) { }
-    localStorage.setItem('spider_global_unlocked', '0');
+    localStorage.setItem('pyrank_global_unlocked', '0');
     return {
       status: 'success',
       unlocked: false,
@@ -489,14 +489,14 @@ export const api = {
       const res = await fetch(`${BASE_URL}/admin/competition/reset-timer`, { method: 'POST' });
       if (res.ok) {
         localStorage.setItem('spider_competition_elapsed', '0');
-        localStorage.setItem('spider_competition_start', String(Date.now()));
+        localStorage.setItem('pyrank_competition_start', String(Date.now()));
         return await res.json();
       }
     } catch (err) { }
     localStorage.setItem('spider_competition_elapsed', '0');
     return {
       status: 'success',
-      unlocked: localStorage.getItem('spider_global_unlocked') === '1',
+      unlocked: localStorage.getItem('pyrank_global_unlocked') === '1',
       elapsed_seconds: 0,
       message: 'Competition timer successfully reset to 00:00.'
     };
@@ -633,7 +633,7 @@ export const api = {
       }
     } catch (err) { }
 
-    const isUnlocked = localStorage.getItem('spider_global_unlocked') === '1';
+    const isUnlocked = localStorage.getItem('pyrank_global_unlocked') === '1';
     return {
       total_registered: 8,
       total_participants: 8,
@@ -644,11 +644,11 @@ export const api = {
       total_submissions: 42,
       pass_rate: 76.5,
       students: [
-        { id: 1, name: 'Miles Morales', email: 'miles.morales@spiderverse.edu', reg_number: 'RA2111003010255', registration_date: 'Nov 20, 2026 • 02:40 PM', account_status: 'Completed (10/10)', points: 1800, completed_count: 10, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], time_spent: '39m 00s' },
-        { id: 2, name: 'Gwen Stacy', email: 'gwen.stacy@spiderverse.edu', reg_number: 'RA2111003010389', registration_date: 'Nov 20, 2026 • 03:15 PM', account_status: 'In Arena (9/10)', points: 1500, completed_count: 9, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], time_spent: '52m 00s' },
-        { id: 3, name: 'Miguel O\'Hara', email: 'miguel.ohara@spiderverse.edu', reg_number: 'RA2111003010411', registration_date: 'Nov 21, 2026 • 11:20 AM', account_status: 'In Arena (8/10)', points: 1200, completed_count: 8, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8], time_spent: '64m 50s' },
-        { id: 7, name: 'Peter Parker', email: 'peter.parker@spiderverse.edu', reg_number: 'RA2111003010142', registration_date: 'Nov 22, 2026 • 09:10 AM', account_status: 'In Arena (1/10)', points: 100, completed_count: 1, completed_ids: [1], time_spent: '08m 00s' },
-        { id: 8, name: 'Ned Leeds', email: 'ned.leeds@spiderverse.edu', reg_number: 'RA2111003010999', registration_date: 'Nov 23, 2026 • 04:30 PM', account_status: 'Standby (Registered)', points: 0, completed_count: 0, completed_ids: [], time_spent: '00m 00s' }
+        { id: 1, name: 'Miles Morales', email: 'miles.morales@pyrank.edu', reg_number: 'RA2111003010255', registration_date: 'Nov 20, 2026 • 02:40 PM', account_status: 'Completed (10/10)', points: 1800, completed_count: 10, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10], time_spent: '39m 00s' },
+        { id: 2, name: 'Gwen Stacy', email: 'gwen.stacy@pyrank.edu', reg_number: 'RA2111003010389', registration_date: 'Nov 20, 2026 • 03:15 PM', account_status: 'In Arena (9/10)', points: 1500, completed_count: 9, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8, 9], time_spent: '52m 00s' },
+        { id: 3, name: 'Miguel O\'Hara', email: 'miguel.ohara@pyrank.edu', reg_number: 'RA2111003010411', registration_date: 'Nov 21, 2026 • 11:20 AM', account_status: 'In Arena (8/10)', points: 1200, completed_count: 8, completed_ids: [1, 2, 3, 4, 5, 6, 7, 8], time_spent: '64m 50s' },
+        { id: 7, name: 'Demo Student', email: 'demo@pyrank.edu', reg_number: 'RA2111003010142', registration_date: 'Nov 22, 2026 • 09:10 AM', account_status: 'In Arena (1/10)', points: 100, completed_count: 1, completed_ids: [1], time_spent: '08m 00s' },
+        { id: 8, name: 'Ned Leeds', email: 'ned.leeds@pyrank.edu', reg_number: 'RA2111003010999', registration_date: 'Nov 23, 2026 • 04:30 PM', account_status: 'Standby (Registered)', points: 0, completed_count: 0, completed_ids: [], time_spent: '00m 00s' }
       ]
     };
   },

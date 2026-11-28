@@ -1,5 +1,5 @@
 """
-SPIDER-CODE: THE ULTIMATE DEBUGGING ARENA
+PYRANK: THE ULTIMATE PYTHON DEBUGGING ARENA
 Challenge Data Specifications & Test Cases
 """
 
@@ -10,7 +10,7 @@ CHALLENGES = [
         "difficulty": "Beginner",
         "points": 100,
         "category": "Syntax",
-        "story": "The Oscorp Tower Web-Sensors are dropping connection packets due to syntax corruption in the telemetry logger. Patch the malformed Python statements before the network goes completely dark!",
+        "story": "The network telemetry sensors are dropping connection packets due to syntax corruption in the logger. Patch the malformed Python statements before the system goes completely offline!",
         "description": "Fix the syntax errors in the `calculate_web_fluid_pressure` function. The code fails to compile due to missing colons, unbalanced parentheses, and an invalid keyword.",
         "instructions": (
             "1. Inspect the function `calculate_web_fluid_pressure(nozzle_diameter, fluid_density)`.\n"
@@ -23,7 +23,7 @@ CHALLENGES = [
             "Check if `elif` or `else` is used correctly."
         ],
         "starter_code": (
-            "# Oscorp Web-Sensor Diagnostic Subroutine\n"
+            "# Network Sensor Diagnostic Subroutine\n"
             "# BUG ALERT: Multiple syntax errors prevent compilation\n\n"
             "def calculate_web_fluid_pressure(nozzle_diameter, fluid_density)\n"
             "    if nozzle_diameter <= 0\n"
@@ -54,7 +54,7 @@ CHALLENGES = [
         "difficulty": "Beginner",
         "points": 100,
         "category": "Data Types",
-        "story": "Peter's Stark Suit HUD is malfunctioning! It receives incoming velocity and elevation telemetry as strings from the satellite, causing catastrophic TypeError crashes when computing trajectory metrics.",
+        "story": "The flight system HUD is malfunctioning! It receives incoming velocity and elevation telemetry as raw strings from the satellite, causing TypeError crashes when computing trajectory metrics.",
         "description": "Fix the type conversion and variable scoping bugs in `calculate_suit_trajectory`. Telemetry inputs might arrive as strings, and the calculation must safely convert and format the final output.",
         "instructions": (
             "1. In `calculate_suit_trajectory(altitude_str, velocity_str, boost_str)`:\n"
@@ -69,7 +69,7 @@ CHALLENGES = [
             "Use formatted f-string: `f'TRAJECTORY: {impact_metric:.1f}'`."
         ],
         "starter_code": (
-            "# Stark Suit HUD Trajectory Engine\n"
+            "# Flight System HUD Trajectory Engine\n"
             "# BUG ALERT: Incompatible type concatenation and incorrect scoping\n\n"
             "def calculate_suit_trajectory(altitude_str, velocity_str, boost_str):\n"
             "    # Telemetry comes in as raw strings\n"
@@ -158,8 +158,8 @@ CHALLENGES = [
         "difficulty": "Beginner",
         "points": 100,
         "category": "Strings",
-        "story": "Spider-Gwen has intercepted encrypted distress beacons from Earth-65. The beacon strings have garbled noise characters, mixed case, and reverse encoding. We must decode the true beacon callsign!",
-        "description": "Implement the decoding pipeline in `decode_spider_beacon(raw_signal)`. The function must remove non-alphanumeric noise, convert to uppercase, and check if the core code is a palindrome security key.",
+        "story": "An encrypted signal scanner has intercepted distress beacons. The beacon strings have garbled noise characters, mixed case, and reverse encoding. Decode the true beacon callsign!",
+        "description": "Implement the decoding pipeline in `decode_signal_beacon(raw_signal)`. The function must remove non-alphanumeric noise, convert to uppercase, and check if the core code is a palindrome security key.",
         "instructions": (
             "1. Remove all characters that are not alphanumeric (keep letters and digits only).\n"
             "2. Convert all letters to uppercase.\n"
@@ -174,7 +174,7 @@ CHALLENGES = [
         "starter_code": (
             "# Earth-65 Inter-dimensional Beacon Decoder\n"
             "# BUG ALERT: Broken slicing, case sensitivity issues, and incorrect filtering\n\n"
-            "def decode_spider_beacon(raw_signal):\n"
+            "def decode_signal_beacon(raw_signal):\n"
             "    # Bug: Replaces only specific punctuation instead of all non-alphanumerics\n"
             "    cleaned = raw_signal.replace('#', '').replace('$', '')\n"
             "    \n"
@@ -189,7 +189,7 @@ CHALLENGES = [
             "        return 'STANDARD:' + cleaned\n"
         ),
         "solution_code": (
-            "def decode_spider_beacon(raw_signal):\n"
+            "def decode_signal_beacon(raw_signal):\n"
             "    cleaned = ''.join(c.upper() for c in raw_signal if c.isalnum())\n"
             "    is_palindrome = cleaned == cleaned[::-1] and len(cleaned) >= 3\n"
             "    if is_palindrome:\n"
@@ -199,11 +199,11 @@ CHALLENGES = [
         ),
         "test_cases": [
             {"input": "('R#a!d$a%r')", "expected": "'VERIFIED:RADAR'", "hidden": False},
-            {"input": "('Spider-Man!')", "expected": "'STANDARD:NAMREDIPS'", "hidden": False},
+            {"input": "('PyRank-2026!')", "expected": "'STANDARD:6202KNARYP'", "hidden": False},
             {"input": "('A1-b-1a')", "expected": "'VERIFIED:A1B1A'", "hidden": False},
             {"input": "('!k@a#y$a%k^')", "expected": "'VERIFIED:KAYAK'", "hidden": True}
         ],
-        "function_name": "decode_spider_beacon"
+        "function_name": "decode_signal_beacon"
     },
     {
         "id": 5,
@@ -211,7 +211,7 @@ CHALLENGES = [
         "difficulty": "Intermediate",
         "points": 200,
         "category": "Logic & Algorithms",
-        "story": "Electro has destabilized the Manhattan power grid harmonic frequencies. Spider-Man needs to identify the 'Harmonic Primes' - prime harmonic frequencies within a power band - to short-circuit Electro's generator.",
+        "story": "Electro has destabilized the Manhattan power grid harmonic frequencies. The system needs to identify the 'Harmonic Primes' - prime harmonic frequencies within a power band - to short-circuit Electro's generator.",
         "description": "Fix the prime identification and prime range generator logic in `find_harmonic_primes(start, end)`. The existing code misidentifies 0, 1, and composite numbers as primes, and misses the boundary conditions.",
         "instructions": (
             "1. Given `start` and `end` integers (inclusive):\n"
@@ -226,7 +226,7 @@ CHALLENGES = [
             "Make sure the range includes `end`: `range(start, end + 1)`."
         ],
         "starter_code": (
-            "# Oscorp Grid Frequency Filter\n"
+            "# Network Grid Frequency Filter\n"
             "# BUG ALERT: Flawed primality testing logic and range omission\n\n"
             "def is_prime(n):\n"
             "    # Bug: Considers 1 and negative numbers as prime\n"
@@ -348,7 +348,7 @@ CHALLENGES = [
         "difficulty": "Intermediate",
         "points": 200,
         "category": "Recursion",
-        "story": "Miguel O'Hara (Spider-Man 2099) needs to compute the dimensional warp decay sequence for the Multiverse Portal Generator. The recursive calculation triggers RecursionError (Maximum recursion depth exceeded) and fails to memoize branches!",
+        "story": "The network portal generator needs to compute the dimensional warp decay sequence. The recursive calculation triggers RecursionError (Maximum recursion depth exceeded) and fails to memoize branches!",
         "description": "Fix the recursive algorithm `calculate_warp_energy(dimension_level, memo=None)`. Implement correct base cases and dictionary memoization to prevent stack overflow and exponential slowdown.",
         "instructions": (
             "1. Given `dimension_level` (an integer >= 0):\n"
@@ -508,7 +508,7 @@ CHALLENGES = [
             "Sort with stable Python `sorted()` using `key=lambda req: priority_map.get(req.get('priority'), 0), reverse=True`."
         ],
         "starter_code": (
-            "# Stark Nanite Fabrication Pipeline\n"
+            "# Nanite Fabrication Pipeline\n"
             "# MULTI-BUG ALERT: 4 distinct bugs: inverted priority, missing validation, mutable accumulator, bad return\n\n"
             "def manage_nanite_web_queue(requests, max_capacity):\n"
             "    # Bug 1: Inverted priority values (makes LOW higher than URGENT!)\n"
@@ -584,12 +584,12 @@ CHALLENGES = [
     },
     {
         "id": 10,
-        "title": "Spider-Verse System Recovery",
+        "title": "Neural Network System Recovery",
         "difficulty": "Hard",
         "points": 300,
         "category": "Boss Battle: Core Matrix",
-        "story": "KINGPIN HAS INJECTED THE 'SYMBIOTE VIRUS' INTO THE MULTIVERSE QUANTUM MAINFRAME! Dimensional tears are ripping through Brooklyn, Harlem, and Manhattan. Spider-Man, Spider-Gwen, and Miles Morales must execute the Full Master Core Recovery Algorithm to purge the corrupted nodes, route quantum power across optimal nodes, and restore the dimensional anchor!",
-        "description": "Recover the Quantum Neural Mesh in `restore_spider_neural_matrix(network_nodes, virus_signatures)`. You must purge infected nodes, traverse the surviving graph using BFS/Dijkstra to determine connectivity from Root ('EARTH-616') to Target ('PORTAL-CORE'), and compute the max resilient bandwidth capacity.",
+        "story": "A CRITICAL VIRUS HAS BEEN INJECTED INTO THE MULTIVERSE QUANTUM MAINFRAME! Dimensional tears are propagating across the network. The system must execute the Full Master Core Recovery Algorithm to purge the corrupted nodes, route quantum power across optimal nodes, and restore the dimensional anchor!",
+        "description": "Recover the Quantum Neural Mesh in `restore_neural_matrix(network_nodes, virus_signatures)`. You must purge infected nodes, traverse the surviving graph using BFS/Dijkstra to determine connectivity from Root ('EARTH-616') to Target ('PORTAL-CORE'), and compute the max resilient bandwidth capacity.",
         "instructions": (
             "1. Given `network_nodes` (dict where keys are node IDs e.g. `'EARTH-616'`, and values are dicts with `'neighbors'` list of tuples `(neighbor_id, bandwidth)` and `'status'` string):\n"
             "2. Given `virus_signatures` (list of infected node IDs to quarantine and remove immediately).\n"
@@ -608,7 +608,7 @@ CHALLENGES = [
             "# FINAL BOSS BATTLE: THE SYMBIOTE QUANTUM RECOVERY MATRIX\n"
             "# Corrupted by Kingpin's Cyber-Symbiote virus\n"
             "# ========================================================\n\n"
-            "def restore_spider_neural_matrix(network_nodes, virus_signatures):\n"
+            "def restore_neural_matrix(network_nodes, virus_signatures):\n"
             "    # Bug 1: Modifying network_nodes in-place during iteration causes skipped nodes\n"
             "    for virus in virus_signatures:\n"
             "        if virus in network_nodes:\n"
@@ -633,7 +633,7 @@ CHALLENGES = [
         ),
         "solution_code": (
             "from collections import deque\n\n"
-            "def restore_spider_neural_matrix(network_nodes, virus_signatures):\n"
+            "def restore_neural_matrix(network_nodes, virus_signatures):\n"
             "    infected = set(virus_signatures)\n"
             "    if 'EARTH-616' in infected or 'PORTAL-CORE' in infected:\n"
             "        return {'status': 'CRITICAL_FAILURE', 'reachable': False, 'bottleneck': 0, 'hops': -1}\n"
@@ -711,6 +711,6 @@ CHALLENGES = [
                 "hidden": True
             }
         ],
-        "function_name": "restore_spider_neural_matrix"
+        "function_name": "restore_neural_matrix"
     }
 ]

@@ -11,7 +11,7 @@ import {
   Clock
 } from 'lucide-react';
 import { User } from '../types';
-import { SPIDER_AVATARS } from '../utils/mockData';
+import { PLAYER_AVATARS } from '../utils/mockData';
 import { sounds } from '../utils/soundEffects';
 import { formatCompetitionTimer } from '../utils/timer';
 
@@ -32,14 +32,14 @@ export const TopHeader: React.FC<TopHeaderProps> = ({
   competitionTimer = 0,
   globalUnlocked = true
 }) => {
-  const avatarInfo = (user && user.avatar && SPIDER_AVATARS[user.avatar]) || SPIDER_AVATARS.classic;
+  const avatarInfo = (user && user.avatar && PLAYER_AVATARS[user.avatar]) || PLAYER_AVATARS.classic;
   const isFinished = Array.isArray(user?.completed_challenges) && user.completed_challenges.length >= 10;
   const displayTimer = isFinished ? (user.time_spent_seconds || competitionTimer) : competitionTimer;
 
   const handleSoundToggle = () => {
     const isMuted = sounds.toggleMute();
     setSoundMuted(isMuted);
-    if (!isMuted) sounds.playWebShoot();
+    if (!isMuted) sounds.playClick();
   };
 
   return (

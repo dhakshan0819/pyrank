@@ -34,7 +34,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
   const handleSoundToggle = () => {
     const isMuted = sounds.toggleMute();
     setSoundMuted(isMuted);
-    if (!isMuted) sounds.playWebShoot();
+    if (!isMuted) sounds.playClick();
   };
 
   return (
@@ -98,7 +98,7 @@ export const AdminHeader: React.FC<AdminHeaderProps> = ({
         {/* Refresh Telemetry */}
         <button
           type="button"
-          onClick={() => { sounds.playWebShoot(); onRefresh(); }}
+          onClick={() => { sounds.playClick(); onRefresh(); }}
           title="Refresh telemetry"
           className="p-2 rounded-xl bg-[#101528] border border-slate-800 hover:border-purple-500 text-slate-400 hover:text-white transition-all shadow-sm active:scale-95"
         >

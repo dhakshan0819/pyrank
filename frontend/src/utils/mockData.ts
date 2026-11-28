@@ -7,25 +7,25 @@ const RAW_CHALLENGES = [
     difficulty: "Beginner" as const,
     points: 100,
     category: "Syntax",
-    story: "The Oscorp Tower Web-Sensors are dropping connection packets due to syntax corruption in the telemetry logger. Patch the malformed Python statements before the network goes completely dark!",
-    description: "Fix the syntax errors in `calculate_web_fluid_pressure`. The code fails to compile due to missing colons, unbalanced parentheses, and an invalid keyword.",
-    instructions: "1. Inspect `calculate_web_fluid_pressure(nozzle_diameter, fluid_density)`.\n2. Fix syntax errors: add missing colons on def/if statements, fix misspelled 'esle', and balance parentheses.\n3. Return `round(pressure, 2)` if nozzle_diameter > 0, else 0.0.",
+    story: "The network telemetry logger has syntax corruption. Patch the malformed Python statements before the system goes completely offline!",
+    description: "Fix the syntax errors in `calculate_fluid_pressure`. The code fails to compile due to missing colons, unbalanced parentheses, and an invalid keyword.",
+    instructions: "1. Inspect `calculate_fluid_pressure(nozzle_diameter, fluid_density)`.\n2. Fix syntax errors: add missing colons on def/if statements, fix misspelled 'esle', and balance parentheses.\n3. Return `round(pressure, 2)` if nozzle_diameter > 0, else 0.0.",
     hints: [
       "Check for missing colons `:` after the function signature and `if` statement.",
       "Check the spelling of the `else` keyword.",
       "Make sure parentheses are properly closed in `(nozzle_diameter ** 2)`."
     ],
-    starter_code: `# Oscorp Web-Sensor Diagnostic Subroutine
+    starter_code: `# Network Sensor Diagnostic Subroutine
 # BUG ALERT: Multiple syntax errors prevent compilation
 
-def calculate_web_fluid_pressure(nozzle_diameter, fluid_density)
+def calculate_fluid_pressure(nozzle_diameter, fluid_density)
     if nozzle_diameter <= 0
         return 0.0
     esle:
         pressure = (fluid_density * 9.81) / (nozzle_diameter ** 2
         return round(pressure, 2)
 `,
-    function_name: "calculate_web_fluid_pressure",
+    function_name: "calculate_fluid_pressure",
     test_cases: [
       { input: "(2.0, 1000.0)", expected: "2452.5", hidden: false },
       { input: "(1.5, 850.0)", expected: "3706.0", hidden: false },
@@ -41,7 +41,7 @@ def calculate_web_fluid_pressure(nozzle_diameter, fluid_density)
     difficulty: "Beginner" as const,
     points: 100,
     category: "Data Types",
-    story: "Peter's Stark Suit HUD is malfunctioning! Telemetry comes in as raw strings, causing TypeError crashes when computing trajectory metrics.",
+    story: "The flight system HUD is malfunctioning! Telemetry comes in as raw strings, causing TypeError crashes when computing trajectory metrics.",
     description: "Fix type conversion and string concatenation bugs in `calculate_suit_trajectory`.",
     instructions: "1. In `calculate_suit_trajectory(altitude_str, velocity_str, boost_str)`:\n2. Cast altitude and velocity to float.\n3. Check if boost is active (True or 'true').\n4. Calculate `impact_metric = (altitude * 0.4) + (velocity * 1.5) + (50.0 if boost else 0.0)`.\n5. Return `f'TRAJECTORY: {impact_metric:.1f}'`.",
     hints: [
@@ -49,7 +49,7 @@ def calculate_web_fluid_pressure(nozzle_diameter, fluid_density)
       "A float cannot be concatenated to a string with `+` without formatting or string casting.",
       "Use an f-string: `f'TRAJECTORY: {impact_metric:.1f}'`."
     ],
-    starter_code: `# Stark Suit HUD Trajectory Engine
+    starter_code: `# Flight System HUD Trajectory Engine
 # BUG ALERT: Incompatible type concatenation and incorrect scoping
 
 def calculate_suit_trajectory(altitude_str, velocity_str, boost_str):
@@ -79,14 +79,14 @@ def calculate_suit_trajectory(altitude_str, velocity_str, boost_str):
     difficulty: "Beginner" as const,
     points: 100,
     category: "Loops & Conditionals",
-    story: "Miles Morales is monitoring bio-electric venom strikes across Queens power substations. The monitoring loop hangs in an infinite loop and misclassifies danger zones!",
+    story: "Student Alpha is monitoring bio-electric venom strikes across Queens power substations. The monitoring loop hangs in an infinite loop and misclassifies danger zones!",
     description: "Fix the loop condition and index increment in `detect_danger_zones(readings, threshold)`.",
     instructions: "1. Iterate through `readings`.\n2. Skip negative anomaly readings.\n3. If reading strictly exceeds `threshold`, record its 0-based index.\n4. Return list of danger indices.",
     hints: [
       "Avoid infinite loops in `while` by incrementing index `i` on all branches or use `for i, val in enumerate(readings)`.",
       "Danger condition must be `val > threshold`, not `<=`."
     ],
-    starter_code: `# Queens Power Grid Venom Charge Monitor
+    starter_code: `# Power Grid Monitor Venom Charge Monitor
 # BUG ALERT: Loop variable never increments on anomaly, causing infinite loop
 
 def detect_danger_zones(readings, threshold):
@@ -118,17 +118,17 @@ def detect_danger_zones(readings, threshold):
     difficulty: "Beginner" as const,
     points: 100,
     category: "Strings",
-    story: "Spider-Gwen intercepted encrypted distress beacons from Earth-65. The beacon strings have noise punctuation and reverse order encoding. Decode the true beacon callsign!",
-    description: "Fix string cleaning, case conversion, and palindrome verification in `decode_spider_beacon(raw_signal)`.",
+    story: "Spider-Gwen intercepted encrypted distress beacons from Level C. The beacon strings have noise punctuation and reverse order encoding. Decode the true beacon callsign!",
+    description: "Fix string cleaning, case conversion, and palindrome verification in `decode_signal_beacon(raw_signal)`.",
     instructions: "1. Filter out all non-alphanumeric characters.\n2. Convert all characters to uppercase.\n3. If cleaned string is a palindrome and len >= 3, return `f'VERIFIED:{cleaned}'`.\n4. Otherwise return `f'STANDARD:{cleaned[::-1]}'`. ",
     hints: [
       "Filter with `''.join(c.upper() for c in raw_signal if c.isalnum())'`.",
       "To reverse a string in Python: `s[::-1]`."
     ],
-    starter_code: `# Earth-65 Inter-dimensional Beacon Decoder
+    starter_code: `# Level C Inter-dimensional Beacon Decoder
 # BUG ALERT: Incomplete string sanitization and broken palindrome verification
 
-def decode_spider_beacon(raw_signal):
+def decode_signal_beacon(raw_signal):
     cleaned = raw_signal.replace('#', '').replace('$', '')
     is_palindrome = cleaned == cleaned[0:len(cleaned)] # Bug: Not checking reverse!
     
@@ -137,10 +137,10 @@ def decode_spider_beacon(raw_signal):
     else:
         return 'STANDARD:' + cleaned # Bug: Not reversed!
 `,
-    function_name: "decode_spider_beacon",
+    function_name: "decode_signal_beacon",
     test_cases: [
       { input: "('R#a!d$a%r')", expected: "'VERIFIED:RADAR'", hidden: false },
-      { input: "('Spider-Man!')", expected: "'STANDARD:NAMREDIPS'", hidden: false },
+      { input: "('PyRank-2026!')", expected: "'STANDARD:6202KNARYP'", hidden: false },
       { input: "('A1-b-1a')", expected: "'VERIFIED:A1B1A'", hidden: false },
       { input: "('!k@a#y$a%k^')", expected: "'VERIFIED:KAYAK'", hidden: true }
     ],
@@ -161,7 +161,7 @@ def decode_spider_beacon(raw_signal):
       "The range must include `end`: `range(start, end + 1)`.",
       "Check divisors up to `int(n**0.5) + 1`."
     ],
-    starter_code: `# Oscorp Grid Frequency Filter
+    starter_code: `# Network Grid Frequency Filter
 # BUG ALERT: Flawed primality testing logic and range omission
 
 def is_prime(n):
@@ -233,7 +233,7 @@ def aggregate_villain_threats(incidents):
     difficulty: "Intermediate" as const,
     points: 200,
     category: "Recursion",
-    story: "Spider-Man 2099 needs to compute the dimensional warp decay sequence for the Multiverse Portal. Unhandled base cases trigger RecursionError stack overflows!",
+    story: "A multi-dimensional computation system needs to process a decay sequence for the network portal. Unhandled base cases trigger RecursionError stack overflows!",
     description: "Fix base cases and memoization in `calculate_warp_energy(dimension_level, memo=None)`.",
     instructions: "1. If `dimension_level < 0`, return 0.\n2. If 0, return 1; if 1, return 2.\n3. For `n >= 2`: `energy(n) = energy(n - 1) + 2 * energy(n - 2)`.\n4. Use memoization to handle large inputs without stack overflow.",
     hints: [
@@ -309,8 +309,8 @@ def parse_stealth_log_stream(raw_log_lines):
     difficulty: "Hard" as const,
     points: 300,
     category: "System Architecture",
-    story: "The Web-Shooter Rapid-Fabrication Nanite Engine has multiple cascading failures across priority ranking, invalid fluid validation, and capacity accumulation.",
-    description: "Debug `manage_nanite_web_queue(requests, max_capacity)` fixing 4 concurrent system bugs.",
+    story: "The rapid-fabrication nanite engine has multiple cascading failures across priority ranking, invalid fluid validation, and capacity accumulation.",
+    description: "Debug `manage_nanite_queue(requests, max_capacity)` fixing 4 concurrent system bugs.",
     instructions: "1. Prioritize requests: `'URGENT'` (3), `'NORMAL'` (2), `'LOW'` (1).\n2. Filter out requests with `fluid_units <= 0`.\n3. Greedily approve requests from highest priority to lowest while `used + cost <= max_capacity`.\n4. Return `{'approved_ids': list, 'total_fluid_used': int, 'rejected_count': int}`.",
     hints: [
       "Priority map was inverted in the starter code: ensure URGENT has the highest weight.",
@@ -320,7 +320,7 @@ def parse_stealth_log_stream(raw_log_lines):
     starter_code: `# Stark Nanite Fabrication Pipeline
 # MULTI-BUG ALERT: 4 distinct bugs: inverted priority, missing validation, mutable accumulator, bad return
 
-def manage_nanite_web_queue(requests, max_capacity):
+def manage_nanite_queue(requests, max_capacity):
     priority_weights = {'URGENT': 1, 'NORMAL': 2, 'LOW': 3} # Bug 1: Inverted weights!
     
     valid_requests = requests # Bug 2: Negative fluid units not filtered!
@@ -341,7 +341,7 @@ def manage_nanite_web_queue(requests, max_capacity):
         'rejected_count': len(requests) - len(approved_ids)
     }
 `,
-    function_name: "manage_nanite_web_queue",
+    function_name: "manage_nanite_queue",
     test_cases: [
       { input: "([\n    {'id': 'REQ-1', 'priority': 'LOW', 'fluid_units': 30},\n    {'id': 'REQ-2', 'priority': 'URGENT', 'fluid_units': 50},\n    {'id': 'REQ-3', 'priority': 'NORMAL', 'fluid_units': 40}\n], 100)", expected: "{'approved_ids': ['REQ-2', 'REQ-3'], 'total_fluid_used': 90, 'rejected_count': 1}", hidden: false },
       { input: "([\n    {'id': 'BAD-1', 'priority': 'URGENT', 'fluid_units': -10},\n    {'id': 'GOOD-1', 'priority': 'NORMAL', 'fluid_units': 25}\n], 50)", expected: "{'approved_ids': ['GOOD-1'], 'total_fluid_used': 25, 'rejected_count': 1}", hidden: false },
@@ -353,12 +353,12 @@ def manage_nanite_web_queue(requests, max_capacity):
   },
   {
     id: 10,
-    title: "Spider-Verse System Recovery",
+    title: "Neural Network System Recovery",
     difficulty: "Hard" as const,
     points: 300,
     category: "Boss Battle: Core Matrix",
     story: "KINGPIN HAS INJECTED THE SYMBIOTE VIRUS INTO THE MULTIVERSE QUANTUM MAINFRAME! Purge infected nodes and route quantum power across optimal nodes to restore the dimensional anchor!",
-    description: "Recover the Quantum Neural Mesh in `restore_spider_neural_matrix(network_nodes, virus_signatures)`.",
+    description: "Recover the Quantum Neural Mesh in `restore_neural_matrix(network_nodes, virus_signatures)`.",
     instructions: "1. Purge all virus-infected nodes and references from the graph.\n2. Find path from `'EARTH-616'` to `'PORTAL-CORE'` maximizing bottleneck bandwidth.\n3. In case of ties, select path with minimum hops.\n4. Return `{'status': 'RESTORED', 'reachable': True, 'bottleneck': max_bottleneck, 'hops': hop_count}` or `{'status': 'CRITICAL_FAILURE', 'reachable': False, 'bottleneck': 0, 'hops': -1}`.",
     hints: [
       "Quarantine all virus nodes: remove them from network_nodes and prune all neighbor edges pointing to them.",
@@ -370,7 +370,7 @@ def manage_nanite_web_queue(requests, max_capacity):
 # Corrupted by Kingpin's Cyber-Symbiote virus
 # ========================================================
 
-def restore_spider_neural_matrix(network_nodes, virus_signatures):
+def restore_neural_matrix(network_nodes, virus_signatures):
     # Bug 1: Modifying network_nodes in-place during iteration
     for virus in virus_signatures:
         if virus in network_nodes:
@@ -385,7 +385,7 @@ def restore_spider_neural_matrix(network_nodes, virus_signatures):
         
     return {'status': 'RESTORED', 'reachable': False, 'bottleneck': 0, 'hops': -1}
 `,
-    function_name: "restore_spider_neural_matrix",
+    function_name: "restore_neural_matrix",
     test_cases: [
       { input: "({\n    'EARTH-616': {'neighbors': [('NODE-A', 100), ('NODE-B', 50)]},\n    'NODE-A': {'neighbors': [('PORTAL-CORE', 80)]},\n    'NODE-B': {'neighbors': [('PORTAL-CORE', 120)]},\n    'PORTAL-CORE': {'neighbors': []}\n}, ['NODE-B'])", expected: "{'status': 'RESTORED', 'reachable': True, 'bottleneck': 80, 'hops': 2}", hidden: false },
       { input: "({\n    'EARTH-616': {'neighbors': [('NODE-A', 100)]},\n    'NODE-A': {'neighbors': [('PORTAL-CORE', 100)]},\n    'PORTAL-CORE': {'neighbors': []}\n}, ['NODE-A'])", expected: "{'status': 'CRITICAL_FAILURE', 'reachable': False, 'bottleneck': 0, 'hops': -1}", hidden: false },
@@ -414,8 +414,8 @@ export const INITIAL_CHALLENGES: Challenge[] = RAW_CHALLENGES.map(ch => ({
 
 export const MOCK_USER: User = {
   id: 7,
-  name: "Peter Parker",
-  email: "peter.parker@spiderverse.edu",
+  name: "Demo Student",
+  email: "demo@pyrank.edu",
   reg_number: "RA2111003010142",
   avatar: "classic",
   points: 100,
@@ -428,7 +428,7 @@ export const MOCK_LEADERBOARD: LeaderboardEntry[] = [
   {
     rank: 1,
     id: 1,
-    name: "Miles Morales",
+    name: "Student Alpha",
     masked_reg: "RA21••••0255",
     avatar: "miles",
     points: 1800,
@@ -439,7 +439,7 @@ export const MOCK_LEADERBOARD: LeaderboardEntry[] = [
   {
     rank: 2,
     id: 2,
-    name: "Gwen Stacy",
+    name: "Student Beta",
     masked_reg: "RA21••••0389",
     avatar: "gwen",
     points: 1500,
@@ -450,7 +450,7 @@ export const MOCK_LEADERBOARD: LeaderboardEntry[] = [
   {
     rank: 3,
     id: 3,
-    name: "Miguel O'Hara",
+    name: "Student Gamma",
     masked_reg: "RA21••••0411",
     avatar: "spider-2099",
     points: 1200,
@@ -461,7 +461,7 @@ export const MOCK_LEADERBOARD: LeaderboardEntry[] = [
   {
     rank: 4,
     id: 4,
-    name: "Pavitr Prabhakar",
+    name: "Student Delta",
     masked_reg: "RA21••••0530",
     avatar: "spider-india",
     points: 800,
@@ -472,7 +472,7 @@ export const MOCK_LEADERBOARD: LeaderboardEntry[] = [
   {
     rank: 5,
     id: 5,
-    name: "Hobie Brown",
+    name: "Student Epsilon",
     masked_reg: "RA21••••0672",
     avatar: "spider-punk",
     points: 600,
@@ -483,7 +483,7 @@ export const MOCK_LEADERBOARD: LeaderboardEntry[] = [
   {
     rank: 6,
     id: 6,
-    name: "Peni Parker",
+    name: "Student Zeta",
     masked_reg: "RA21••••0788",
     avatar: "peni",
     points: 400,
@@ -494,7 +494,7 @@ export const MOCK_LEADERBOARD: LeaderboardEntry[] = [
   {
     rank: 7,
     id: 7,
-    name: "Peter Parker",
+    name: "Demo Student",
     masked_reg: "RA21••••0142",
     avatar: "classic",
     points: 100,
@@ -504,13 +504,13 @@ export const MOCK_LEADERBOARD: LeaderboardEntry[] = [
   }
 ];
 
-export const SPIDER_AVATARS: Record<string, { label: string; badge: string; color: string }> = {
-  classic: { label: "Classic Spider-Man", badge: "Earth-616", color: "#F52245" },
-  miles: { label: "Miles Morales (Venom Strike)", badge: "Earth-1610", color: "#E11D48" },
-  gwen: { label: "Ghost-Spider (Gwen)", badge: "Earth-65", color: "#EC4899" },
-  "spider-2099": { label: "Miguel O'Hara (2099)", badge: "Earth-928", color: "#087CFF" },
-  "spider-punk": { label: "Hobie Brown (Spider-Punk)", badge: "Earth-138", color: "#8B35FF" },
-  "spider-india": { label: "Pavitr Prabhakar", badge: "Earth-50101", color: "#F59E0B" },
-  peni: { label: "Peni Parker (SP//dr)", badge: "Earth-14512", color: "#10B981" },
-  symbiote: { label: "Symbiote Suit Overseer", badge: "Klyntar", color: "#64748B" }
+export const PLAYER_AVATARS: Record<string, { label: string; badge: string; color: string }> = {
+  classic: { label: "Classic (Blue)", badge: "Level A", color: "#F52245" },
+  miles: { label: "Miles (Standard)", badge: "Level B", color: "#E11D48" },
+  gwen: { label: "Gwen", badge: "Level C", color: "#EC4899" },
+  "spider-2099": { label: "Student Gamma", badge: "Level D", color: "#087CFF" },
+  "spider-punk": { label: "Student Epsilon", badge: "Level E", color: "#8B35FF" },
+  "spider-india": { label: "Student Delta", badge: "Level F", color: "#F59E0B" },
+  peni: { label: "Student Zeta", badge: "Level G", color: "#10B981" },
+  symbiote: { label: "Admin", badge: "Admin", color: "#64748B" }
 };

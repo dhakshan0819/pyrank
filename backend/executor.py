@@ -8,7 +8,7 @@ import os
 import threading
 
 # Throttle concurrent subprocess executions to protect host CPU and RAM under 60-user load
-EXECUTION_SEMAPHORE = threading.Semaphore(8)
+EXECUTION_SEMAPHORE = threading.Semaphore(10)
 
 DANGEROUS_MODULES = ["os", "subprocess", "sys", "shutil", "socket", "http", "urllib", "requests", "pathlib"]
 
@@ -103,7 +103,7 @@ def execute_user_code(user_code: str) -> dict:
     """
     Run user code standalone (for 'Run Code' button).
     """
-    res = run_isolated_python(user_code, timeout=3.5)
+    res = run_isolated_python(user_code, timeout=2.0)
     return {
         "status": "success" if res["success"] else "error",
         "output": res["stdout"],
@@ -212,7 +212,7 @@ for tc in test_cases:
 
 print("__TEST_RESULTS__" + json.dumps(results))
 """
-    res = run_isolated_python(test_harness, timeout=5.0, skip_safety_check=True)
+    res = run_isolated_python(test_harness, timeout=2.5, skip_safety_check=True)
     
     if not res["success"] and not "__TEST_RESULTS__" in res["stdout"]:
         return {
